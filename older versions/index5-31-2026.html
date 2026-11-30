@@ -503,194 +503,6 @@
       margin: 0 auto;
     }
 
-    /* ── Links hub (inline panel) ─────────────────── */
-    .links-panel {
-      display: none;
-      margin-top: 8px;
-    }
-
-    .links-hub {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .links-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 6px;
-    }
-
-    .links-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      flex-shrink: 0;
-      background: radial-gradient(circle at 20% 0%, var(--accent-main), #020d14 60%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 12px 26px rgba(0,0,0,0.8), 0 0 22px rgba(139,92,246,0.35);
-    }
-
-    .links-title {
-      font-size: 26px;
-      font-weight: 900;
-    }
-
-    .links-sub {
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-top: 2px;
-    }
-
-    .links-section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-warm);
-      font-weight: 700;
-      margin: 26px 4px 12px;
-    }
-
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .link-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: linear-gradient(145deg, var(--bg-card), #020617);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      text-decoration: none;
-      color: var(--text-main);
-      box-shadow: 0 10px 22px rgba(0,0,0,0.55);
-      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
-    }
-
-    .link-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(167, 139, 250, 0.7);
-      box-shadow: 0 16px 30px rgba(0,0,0,0.7);
-    }
-
-    .link-emoji {
-      font-size: 24px;
-      flex-shrink: 0;
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(139, 92, 246, 0.12);
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .link-text { min-width: 0; }
-
-    .link-name {
-      font-weight: 700;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .link-arrow {
-      font-size: 12px;
-      color: var(--accent-soft);
-    }
-
-    .link-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* ── Embed panel (Placeholder — bigger, with toolbar) ── */
-    .embed-panel {
-      display: none;
-      margin-top: 8px;
-    }
-
-    .embed-toolbar {
-      max-width: 1320px;
-      margin: 0 auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 0 4px;
-    }
-
-    .embed-name {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .embed-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .embed-btn {
-      border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.9);
-      color: var(--text-main);
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.12s, border-color 0.12s, transform 0.12s;
-    }
-
-    .embed-btn:hover {
-      background: rgba(139, 92, 246, 0.18);
-      border-color: rgba(167, 139, 250, 0.85);
-      transform: translateY(-1px);
-    }
-
-    .embed-frame {
-      width: 100%;
-      height: 90vh;
-      min-height: 720px;
-      border: none;
-      display: block;
-      margin: 0 auto;
-      background: transparent;
-    }
-
-    /* When the panel is fullscreen, let the frame fill the screen */
-    .embed-panel:fullscreen {
-      background: #000;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .embed-panel:fullscreen .embed-toolbar {
-      margin: 10px auto;
-    }
-
-    .embed-panel:fullscreen .embed-frame {
-      max-width: none;
-      height: 100%;
-      flex: 1;
-      border-radius: 0;
-    }
-
     .footer {
       margin-top: 18px;
       text-align: left;
@@ -1237,12 +1049,6 @@
         <button class="filter-pill" data-filter="suggestions" onclick="setFilter('suggestions')">
           <span class="icon">💡</span> Suggestions
         </button>
-        <button class="filter-pill" data-filter="links" onclick="setFilter('links')">
-          <span class="icon">🔗</span> Links
-        </button>
-        <button class="filter-pill" data-filter="placeholder" onclick="setFilter('placeholder')">
-          <span class="icon">🌐</span> Web
-        </button>
       </div>
     </section>
 
@@ -1409,93 +1215,6 @@
       </iframe>
     </section>
 
-    <section class="links-panel" id="linksPanel">
-      <div class="links-hub">
-        <div class="links-head">
-          <div class="links-icon">🔗</div>
-          <div>
-            <h2 class="links-title">Links</h2>
-            <p class="links-sub">Bookmark these so you can always find Free Education.</p>
-          </div>
-        </div>
-
-        <!-- ═══ LINKS — EDIT HERE ═══
-             Each <a class="link-card"> is one link. Copy a block to add
-             more. Change href, emoji, name, and description. -->
-
-        <div class="links-section-label">Play Free Education</div>
-        <div class="link-grid">
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <div class="link-emoji">🎮</div>
-            <div class="link-text">
-              <div class="link-name">Main Site <span class="link-arrow">↗</span></div>
-              <div class="link-desc">Replace # with your main URL</div>
-            </div>
-          </a>
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <div class="link-emoji">🪞</div>
-            <div class="link-text">
-              <div class="link-name">Mirror 1 <span class="link-arrow">↗</span></div>
-              <div class="link-desc">Backup link if the main is down</div>
-            </div>
-          </a>
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <div class="link-emoji">🪞</div>
-            <div class="link-text">
-              <div class="link-name">Mirror 2 <span class="link-arrow">↗</span></div>
-              <div class="link-desc">Another backup link</div>
-            </div>
-          </a>
-        </div>
-
-        <div class="links-section-label">Community</div>
-        <div class="link-grid">
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <div class="link-emoji">💬</div>
-            <div class="link-text">
-              <div class="link-name">Discord <span class="link-arrow">↗</span></div>
-              <div class="link-desc">Chat, updates, and support</div>
-            </div>
-          </a>
-          <a class="link-card" href="#" target="_blank" rel="noopener">
-            <div class="link-emoji">💡</div>
-            <div class="link-text">
-              <div class="link-name">Suggest a Game <span class="link-arrow">↗</span></div>
-              <div class="link-desc">Request games and fixes</div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="embed-panel" id="placeholderPanel">
-      <div style="
-  max-width: 900px;
-  margin: 0 auto 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: rgba(139,92,246,0.08);
-  color: var(--text-muted);
-  font-size: 13px;
-  line-height: 1.5;
-">
-  <strong style="color:var(--text-main);">Web Proxy — Beta</strong><br>
-  A fully unblocked web browser.
-  Some features may not work correctly while this is in beta.
-  Because the server uses free hosting, the first load after it has been inactive
-  may take up to around a minute. Performance may also be slower during high usage.
-</div>
-      <div class="embed-toolbar">
-        <span class="embed-name">🌐 Web</span>
-        <div class="embed-actions">
-          <button class="embed-btn" id="placeholderFullscreen">⛶ Fullscreen</button>
-          <button class="embed-btn" id="placeholderNewTab">↗ Open in new tab</button>
-        </div>
-      </div>
-      <iframe class="embed-frame" id="placeholderFrame" src="" loading="lazy"></iframe>
-    </section>
-
     <footer class="footer">
       © <span id="year"></span> Free Education. All games are free to play.
     </footer>
@@ -1533,18 +1252,6 @@
   </div>
 
   <script>
-    // ── Portable one-file build ───────────────────────────────────────────
-    // Everything large lives in Cloudflare R2. Change this one URL if you
-    // ever move the shared asset/game bucket.
-    const R2_BASE = "https://pub-861f5d731c3f4c55b0cac04a6a2ef630.r2.dev";
-
-    function r2Url(path) {
-      return R2_BASE + "/" + String(path)
-        .split("/")
-        .map(part => encodeURIComponent(part))
-        .join("/");
-    }
-
     const games = [
       { title: "Moto X3M 3", folder: "Moto X3M 3", labels: "", desc: "Bike stunt levels.", tags: "bike moto" },
       { title: "Moto X3M", folder: "Moto X3M", labels: "popular", desc: "Classic bike stunt game.", tags: "bike moto" },
@@ -1756,6 +1463,7 @@
       { title: "Five Nights at Freddy's 3", folder: "Five Nights at Freddy's 3", labels: "new", desc: "Survive night 3 of animatronic terror.", tags: "horror" },
       { title: "Five Nights at Freddy's 4", folder: "Five Nights at Freddy's 4", labels: "new", desc: "Survive the bedroom nightmare.", tags: "horror" },
       { title: "Friday Night Flashing", folder: "Friday Night Flashing", labels: "new", desc: "FNF rhythm battle game.", tags: "music" },
+      { title: "Chat", folder: "chat", labels: "new", desc: "Chat with everyone.", tags: "utility" },
     ];
 
     let currentFilter = "home";
@@ -1770,56 +1478,9 @@
     const btnExit = document.getElementById("btnExit");
     const cardsRow = document.getElementById("cardsRow");
     const suggestionsPanel = document.getElementById("suggestionsPanel");
-    const linksPanel = document.getElementById("linksPanel");
-    const placeholderPanel = document.getElementById("placeholderPanel");
-    const placeholderFrame = document.getElementById("placeholderFrame");
     const homePanel = document.getElementById("homePanel");
     const cheeseCreditEl = document.getElementById("cheeseCredit");
     const searchBoxEl = document.getElementById("searchBox");
-
-    // ── Cross-origin theme sync for R2-hosted pages/games ─────────────
-    function getCurrentThemePayload() {
-      const css = getComputedStyle(document.documentElement);
-      const hex = (css.getPropertyValue('--accent-main') || '#8b5cf6').trim();
-      const soft = (css.getPropertyValue('--accent-soft') || hex).trim();
-      const warm = (css.getPropertyValue('--accent-warm') || soft).trim();
-      return {
-        type: 'fe-theme',
-        hex,
-        accentMain: hex,
-        accentSoft: soft,
-        accentWarm: warm,
-        lightMode: document.documentElement.classList.contains('light-mode')
-      };
-    }
-
-    function sendThemeToFrame(frame) {
-      if (!frame || !frame.contentWindow) return;
-      const theme = getCurrentThemePayload();
-      // Backward-compatible message used by the learning proxy.
-      frame.contentWindow.postMessage({ type: 'fe-accent', hex: theme.hex }, '*');
-      // Richer message future pages/games can listen for.
-      frame.contentWindow.postMessage(theme, '*');
-    }
-
-    function broadcastThemeToEmbeddedContent() {
-      sendThemeToFrame(placeholderFrame);
-      sendThemeToFrame(gameFrame);
-    }
-
-    // Re-send after each iframe navigation finishes loading.
-    if (placeholderFrame) placeholderFrame.addEventListener('load', () => sendThemeToFrame(placeholderFrame));
-    if (gameFrame) gameFrame.addEventListener('load', () => sendThemeToFrame(gameFrame));
-
-    // Child pages can request the current theme at any time.
-    window.addEventListener('message', (event) => {
-      if (!event.data || event.data.type !== 'fe-theme-request') return;
-      const theme = getCurrentThemePayload();
-      try {
-        event.source.postMessage({ type: 'fe-accent', hex: theme.hex }, '*');
-        event.source.postMessage(theme, '*');
-      } catch (_) {}
-    });
 
     function filterToSlug(name) {
       if (name === "home") return "";
@@ -1827,8 +1488,6 @@
       if (name === "new") return "new";
       if (name === "all") return "all";
       if (name === "suggestions") return "suggestions";
-      if (name === "links") return "links";
-      if (name === "placeholder") return "placeholder";
       return "";
     }
 
@@ -1838,8 +1497,6 @@
       if (slug === "new") return "new";
       if (slug === "all") return "all";
       if (slug === "suggestions") return "suggestions";
-      if (slug === "links") return "links";
-      if (slug === "placeholder") return "placeholder";
       return null;
     }
 
@@ -1848,7 +1505,7 @@
     }
 
     function getThumbSrc(folder) {
-      return r2Url("games/" + folder + "/thumb.png");
+      return "games/" + folder + "/thumb.png";
     }
 
     function updateDocumentTitle() {
@@ -1866,10 +1523,6 @@
         document.title = "Free Education • All Games";
       } else if (currentFilter === "suggestions") {
         document.title = "Free Education • Suggestions";
-      } else if (currentFilter === "links") {
-        document.title = "Free Education • Links";
-      } else if (currentFilter === "placeholder") {
-        document.title = "Free Education • Placeholder";
       } else {
         document.title = "Free Education • Play Free Web Games";
       }
@@ -1946,8 +1599,6 @@
       if (currentFilter === "home") {
         homePanel.style.display = "block";
         suggestionsPanel.style.display = "none";
-        linksPanel.style.display = "none";
-        placeholderPanel.style.display = "none";
         cardsRow.style.display = "none";
         cardsRow.innerHTML = "";
         searchBoxEl.style.display = "none";
@@ -1959,42 +1610,12 @@
         cardsRow.style.display = "none";
         cardsRow.innerHTML = "";
         suggestionsPanel.style.display = "block";
-        linksPanel.style.display = "none";
-        placeholderPanel.style.display = "none";
-        searchBoxEl.style.display = "none";
-        return;
-      }
-
-      if (currentFilter === "links") {
-        homePanel.style.display = "none";
-        suggestionsPanel.style.display = "none";
-        placeholderPanel.style.display = "none";
-        cardsRow.style.display = "none";
-        cardsRow.innerHTML = "";
-        linksPanel.style.display = "block";
-        searchBoxEl.style.display = "none";
-        return;
-      }
-
-      if (currentFilter === "placeholder") {
-        homePanel.style.display = "none";
-        suggestionsPanel.style.display = "none";
-        linksPanel.style.display = "none";
-        cardsRow.style.display = "none";
-        cardsRow.innerHTML = "";
-        if (placeholderFrame.getAttribute("src") !== placeholderSrc) {
-          placeholderFrame.removeAttribute("srcdoc");
-          placeholderFrame.src = placeholderSrc;
-        }
-        placeholderPanel.style.display = "block";
         searchBoxEl.style.display = "none";
         return;
       }
 
       homePanel.style.display = "none";
       suggestionsPanel.style.display = "none";
-      linksPanel.style.display = "none";
-      placeholderPanel.style.display = "none";
       cardsRow.style.display = "grid";
       searchBoxEl.style.display = "flex";
       createCards();
@@ -2010,59 +1631,6 @@
       }
     }
 
-    // ── Placeholder embed controls ──────────────────────────────
-    const placeholderSrc = "https://freeeducationwebproxy-v2.onrender.com/";
-    const btnPhFull = document.getElementById("placeholderFullscreen");
-    const btnPhNewTab = document.getElementById("placeholderNewTab");
-
-    if (btnPhFull) {
-      btnPhFull.addEventListener("click", () => {
-        if (document.fullscreenElement) {
-          document.exitFullscreen();
-        } else if (placeholderPanel.requestFullscreen) {
-          placeholderPanel.requestFullscreen();
-        }
-      });
-    }
-
-    // Keep the button label in sync with fullscreen state
-    document.addEventListener("fullscreenchange", () => {
-      if (!btnPhFull) return;
-      btnPhFull.textContent = document.fullscreenElement
-        ? "✕ Exit fullscreen"
-        : "⛶ Fullscreen";
-    });
-
-    if (btnPhNewTab) {
-  btnPhNewTab.addEventListener("click", () => {
-    const rootStyles = getComputedStyle(document.documentElement);
-
-    const accentMain = rootStyles
-      .getPropertyValue("--accent-main")
-      .trim();
-
-    const accentSoft = rootStyles
-      .getPropertyValue("--accent-soft")
-      .trim();
-
-    const accentWarm = rootStyles
-      .getPropertyValue("--accent-warm")
-      .trim();
-
-    const lightMode =
-      document.documentElement.classList.contains("light-mode");
-
-    const url = new URL(placeholderSrc, window.location.href);
-
-    url.searchParams.set("feAccent", accentMain);
-    url.searchParams.set("feSoft", accentSoft);
-    url.searchParams.set("feWarm", accentWarm);
-    url.searchParams.set("feLight", lightMode ? "1" : "0");
-
-    window.open(url.toString(), "_blank", "noopener");
-  });
-}
-
     function filterGames() {
       if (currentFilter === "suggestions" || currentFilter === "home") return;
       createCards();
@@ -2070,7 +1638,7 @@
 
     function openGame(game, fromHistory = false) {
       currentGame = game;
-      const src = r2Url("games/" + game.folder + "/index.html");
+      const src = "games/" + game.folder + "/index.html";
 
       gameTitleEl.textContent = game.title;
       if (typeof _tabDisguiseActive === 'undefined' || !_tabDisguiseActive) {
@@ -2244,7 +1812,7 @@
     if (val.toLowerCase() === 'caca') {
       document.getElementById('earlyCodeMsg').style.color = '#22c55e';
       document.getElementById('earlyCodeMsg').textContent = '✓ Access granted!';
-      setTimeout(() => { window.location.href = r2Url('pages/indexearly.html'); }, 600);
+      setTimeout(() => { window.location.href = 'indexearly.html'; }, 600);
     } else if (val.length >= 4) {
       document.getElementById('earlyCodeMsg').style.color = '#38bdf8';
       document.getElementById('earlyCodeMsg').textContent = 'Incorrect code.';
@@ -2548,7 +2116,6 @@
     if (_ni) _ni.value = hex;
     // Sync visual picker without re-triggering applyAccentColor
     if (!_cpSyncing) cpSyncFromHex(hex);
-    broadcastThemeToEmbeddedContent();
   }
 
   function hexToRgba(hex, a) {
@@ -2598,7 +2165,6 @@
     _settings.lightMode = on;
     saveSettings();
     document.getElementById('togLightMode').checked = on;
-    broadcastThemeToEmbeddedContent();
   }
 
   function onToggleLightMode(on) {
@@ -2717,7 +2283,6 @@
 
     cpSyncFromHex(s.accentColor || '#38bdf8');
     cpInit();
-    broadcastThemeToEmbeddedContent();
   }
   </script>
 </body>

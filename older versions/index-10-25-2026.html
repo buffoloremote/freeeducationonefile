@@ -12,7 +12,7 @@
       --bg-card: #030a10;
       --bg-card-soft: #04101a;
 
-      --accent-main: #14b8a6;   /* Lagoon teal. old muted teal: #3E6E6B  old purple: #8b5cf6  old red: #38bdf8  old orange: #f97316  old green: #22c55e */
+      --accent-main: #00ffcc;   /* OLO (closest screen approximation of the "impossible" color). old: Lagoon teal #14b8a6  muted teal #3E6E6B  purple #8b5cf6  blue #38bdf8  orange #f97316  green #22c55e */
       --accent-soft: #2dd4bf;   /* old: #478d89 */
       --accent-warm: #5eead4;   /* old: #58b0ab */
 
@@ -364,7 +364,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(120deg, #d6fefb, #14b8a6);
+      background: linear-gradient(120deg, #d6fefb, #00ffcc);
       padding: 2px 9px;
       border-radius: var(--radius-pill);
       font-size: 11px;
@@ -725,6 +725,45 @@
     .embed-panel {
       display: none;
       margin-top: 8px;
+    }
+
+    /* ── Donate tab ── */
+    .donate-panel { display: none; margin-top: 8px; }
+    .donate-card {
+      max-width: 560px; margin: 10px auto 0; padding: 28px 26px 26px;
+      border: 1px solid var(--border-subtle); border-radius: 18px;
+      background: var(--card-bg, rgba(255,255,255,0.03)); text-align: center;
+    }
+    .donate-heart { font-size: 42px; line-height: 1; margin-bottom: 8px; }
+    .donate-title { margin: 0 0 10px; font-size: 22px; font-weight: 800; }
+    .donate-lead { margin: 0 0 22px; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+    .donate-goal { text-align: left; margin: 0 auto 22px; }
+    .donate-goal-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+    .donate-goal-label { font-size: 13px; color: var(--text-muted); }
+    .donate-goal-nums { font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .donate-goal-nums #donateRaised { color: var(--accent-main); }
+    .donate-bar { height: 16px; border-radius: 999px; background: rgba(125,125,125,0.22); overflow: hidden; }
+    .donate-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-main), #d6fefb);
+      transition: width .6s cubic-bezier(.2,.8,.2,1);
+    }
+    .donate-goal-sub { margin-top: 7px; font-size: 12px; color: var(--text-softer); }
+    .donate-btn {
+      display: inline-block; margin: 2px 0 10px; padding: 13px 30px;
+      border-radius: 12px; font-size: 16px; font-weight: 800; text-decoration: none;
+      color: #04201c; background: var(--accent-main);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25); transition: transform .12s, box-shadow .12s;
+    }
+    .donate-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(0,0,0,0.3); }
+    .donate-note { font-size: 11px; color: var(--text-softer); }
+    .donate-embed-wrap {
+      margin-top: 18px; border: 1px solid var(--border-subtle); border-radius: 14px;
+      overflow: hidden; background: var(--card-bg, rgba(255,255,255,0.03));
+    }
+    .donate-embed-wrap #kofiframe {
+      display: block; border: none; width: 100%; height: 712px; padding: 4px;
+      background: transparent; color-scheme: normal;
     }
 
     .embed-toolbar {
@@ -1279,6 +1318,9 @@
     .tab-preset:hover { background: rgba(62,110,107,0.1); border-color: var(--accent-main); }
     .tab-preset img { width: 18px; height: 18px; border-radius: 3px; object-fit: contain; }
     :root.light-mode .tab-preset { background: rgba(0,0,0,0.04); }
+    .tab-custom-preset { display: flex; gap: 6px; align-items: stretch; }
+    .tab-custom-preset .tab-preset { flex: 1; min-width: 0; }
+    .tab-custom-preset .s-btn { flex: 0 0 auto; }
 
     @media (max-width: 800px) {
       .page-wrap {
@@ -1379,7 +1421,10 @@
         <button class="filter-pill" data-filter="chat" onclick="setFilter('chat')">
           <span class="icon">💬</span> Chat
         </button>
-        <button class="filter-pill" id="earlyNavPill" style="display:none;" onclick="event.preventDefault(); if(window.logEarlyUse)window.logEarlyUse(); window.location.href=r2Url('pages/indexearly.html'); return false;">
+        <button class="filter-pill" data-filter="donate" onclick="setFilter('donate')">
+          <span class="icon">❤️</span> Donate
+        </button>
+        <button class="filter-pill" id="earlyNavPill" style="display:none;" onclick="event.preventDefault(); if(window.logEarlyUse)window.logEarlyUse(); window.location.href='Early Access/indexearly.html'; return false;">
           <span class="icon">⚡</span> Early Access
         </button>
         <button class="filter-pill" id="adminNavTab" data-filter="__admin__" style="display:none;" onclick="event.preventDefault(); if (window.openAdminPanel) openAdminPanel(); return false;">
@@ -1400,7 +1445,7 @@
     <section class="home-panel" id="homePanel">
       <div class="home-card">
         <div class="home-label">HOME PAGE</div>
-        <h2 class="home-title-main">Welcome to Free Education 2.3.2.1</h2>
+        <h2 class="home-title-main">Welcome to Free Education 2.3.2.2</h2>
         <p class="home-text-main">New games every weekend! *cough* *cough* i mean education who said games?? </p>
         <p> There is the All games page (A-Z) New games and Popular games. And also the suggestions tab for suggesting games and fixes.</p>
       </div>
@@ -1409,6 +1454,53 @@
         <div class="home-box">
           <h3>Updates</h3>
           <br><br>
+          <h4>Last Updated 10/25/2026. most broken games are fixed but there is a few broken ones. report things i need to fix in suggestions because i fixed the suggestions tab not working.</h4>
+          <h3>THE WEB PROXY IS OFFICIALLY BACK UP AND I AM PAYING FOR THE PLAN. IF YOU WOULD LIKE TO DONATE TO HELP KEEP IT UP YOU CAN IN THE NEW DONATE TAB.</h3>
+          <p>New color: OLO — the closest a screen can get to the "impossible" color scientists only saw with a laser. (btw you can suggest colors in the suggestions section)</p>
+          <p>Web Proxy is STILL not working properly in the site CliCK OPEN IN NEW TAB, still in beta, report bugs in suggestions. its an unblocked web browser in the website.</p>
+          <p>Check out the links in the links tab i updated them fully.</p>
+          <p>DATA DOES NOT SAVE BETWEEN LINKS, I will try to make it sync. the ONLY SOLUTION RIGHT NOW IS TO GO TO SETTINGS EXPORT YOUR DATA AND REIMPORT. I recommend always keeping a backup of that incase of a block.</p>
+          <p>Im also adding more tab disquise things next week. I added some this week and notifications to backup. a quick button to disquise the screen as like google classroom and other things</p>
+          <p>chat might be fixed not fully sure tho.</p>
+          <p>Fixed Suggestions, Web is still broken in the website but to get it to work for now click open in new tab</p>
+          <p>also im not listing all fixed games that would take to long</P>
+          <br><br>
+          <h3>New Games and status on suggestions</h3>
+          <br><br>
+          <p>fixed baldis basics because its crazy how many people and how many times they will ask for it lol.</p>
+          <h4>Last weeks game changes so you dont have to scroll to past updates. (dont think anyone cares and doesnt read it but why not)</h4>
+          <p>People Playground - i think i updated</p>
+          <p>Slope - Fixed</p>
+          <p>Fnf games - i tried fixing as much as i can this weekend next week i will try more</p>
+          <p>Ice Age baby - fixed</p>
+          <p>Stardew Valley - added</p>
+          <p>Baldis basics - better version added</p>
+          <p>Granny 1,2,3 - added</p>
+          <p>more pokemon games - added</p>
+          <p>Tamadachi Collection - added</p>
+          <p>Tamadachi Life - maybe</p>
+          <p>Cookie Clicker - fixed</p>
+          <p>Friday Night Funkin - fixed</p>
+          <p>3 racing games - added: Crazy Grand Prix</p>
+          <p>Demolotion Derby 3</p>
+          <p>Racing Limits</p>
+          <p>Oneshot (legacy) - added</p>
+          <p>Someone said add flood escape. there is many of those so idk which to put</p>
+          <br><br>
+          <p>Dead cells - very unlikely to be possible. made with custom game engine but ill still try</p>
+          <p>FPS chess - maybe i have to try to port it</p>
+          <p>Deltarune - maybe</p>
+          <p>Neal.fun games - idk whats going on but it doesnt seem to work. i have to try another way</p>
+          <p>Five Nights at Frickbears 1,2 - idk anymore</p>
+          <p>Inside Black Mesa - idk anymore either</p>
+          <p>ChatGPT - coming soon</p>
+          <p>Ducktective the secret salami and little gator game - idk aNYMORE</p>
+          <p>Slay the Spire 2 - i will try to port (probablly  possible)</p>
+          <p>Fornite - maybe coming</p>
+          <p>roblox - maybe coming</p>
+
+
+          <h3>Past Updates</h3>
           <h4>Last Updated 10/4/2026. most broken games are fixed but there is a few broken ones. report things i need to fix in suggestions because i fixed the suggestions tab not working.</h4>
           <h3>BTW THE WEB PROXY IS DOWN BECAUSE I WE USED MORE THAN THE LIMIT ON THE FREE PLAN AND IT WILL CHARGE ME IF I KEEP IT ON I WILL TURN IT BACK ON NEXT WEEK AND WHEN I CAN AFFORD A PLAN</h3>
           <p>Color changed to Lagoon Teal from Moonlit Forest. (btw you can suggest colors in the suggestions section, there is none currently)</p>
@@ -1455,7 +1547,8 @@
           <p>roblox - maybe coming</p>
 
 
-          <h3>Past Updates</h3>
+
+          <br><br>
           <h4>Last Updated 9/20/2026. I am aware of many broken games. I fixed most of them this weekend and will fix rest next week.</h4>
           <p>Color changed to Moonlit Forest from purple. (btw you can suggest colors in the suggestions section, there is none currently)</p>
           <p>Web Proxy is updated and fixed, still in beta, report bugs in suggestions. its an unblocked web browser in the website.</p>
@@ -1664,7 +1757,7 @@
         </div>
       </div>
 
-      <iframe
+      <iframe credentialless
         src="https://docs.google.com/forms/d/e/1FAIpQLSenfzitW5fehbQyfw6t8DN5AXkjQwBwqjHAiyI_aRQritRZBA/viewform?embedded=true">
       </iframe>
       <div style="text-align:center;margin-top:6px;">
@@ -1703,7 +1796,7 @@
 
         <div class="links-section-label">Play Free Education</div>
         <div class="link-grid">
-          <a class="link-card" href="https://freeeducation2026.buffoloremote.workers.dev/" target="_blank" rel="noopener">
+          <a class="link-card" href="freeeducation2026.buffoloremote.workers.dev" target="_blank" rel="noopener">
             <div class="link-emoji">🎮</div>
             <div class="link-text">
               <div class="link-name">Main Link <span class="link-arrow">↗</span></div>
@@ -1735,7 +1828,7 @@
 
         <div class="links-section-label">Community</div>
         <div class="link-grid">
-          <a class="link-card" href="#" target="_blank" rel="noopener">
+          <a class="link-card" href="https://discord.gg/tYs4UxHFke" target="_blank" rel="noopener">
             <div class="link-emoji">💬</div>
             <div class="link-text">
               <div class="link-name">Discord <span class="link-arrow">↗</span></div>
@@ -1779,7 +1872,7 @@
           <button class="embed-btn" id="placeholderNewTab">↗ Open in new tab</button>
         </div>
       </div>
-      <iframe class="embed-frame" id="placeholderFrame" src="" loading="lazy" allow="storage-access"></iframe>
+      <iframe class="embed-frame" id="placeholderFrame" credentialless src="" loading="lazy" allow="storage-access"></iframe>
     </section>
 
     <section class="embed-panel" id="chatPanel">
@@ -1788,14 +1881,40 @@
       </div>
       <iframe class="embed-frame" id="chatFrame" src="" loading="lazy"></iframe>
       <div style="text-align:center;margin-top:6px;">
-        <a style="color:var(--text-softer);font-size:12px;" target="_blank" rel="noopener" href="https://pub-861f5d731c3f4c55b0cac04a6a2ef630.r2.dev/games/Chat/index.html">Chat not loading? Open it in a new tab ↗</a>
+        <a style="color:var(--text-softer);font-size:12px;" target="_blank" rel="noopener" href="games/Chat/index.html">Chat not loading? Open it in a new tab ↗</a>
+      </div>
+    </section>
+
+    <section class="donate-panel" id="donatePanel">
+      <div class="donate-card">
+        <div class="donate-heart">❤️</div>
+        <h2 class="donate-title">Help keep Free Education running</h2>
+        <p class="donate-lead">
+          The <strong>Web Proxy</strong> costs about <strong>$7 a month</strong> to keep online.
+          You do <strong>not</strong> have to donate — the games and the whole site are free and always will be.
+          But if you can spare anything, it goes straight to keeping the proxy and backups up. All donations are appreciated. 💚
+        </p>
+
+        <div class="donate-goal">
+          <div class="donate-goal-head">
+            <span class="donate-goal-label">This month's goal</span>
+            <span class="donate-goal-nums"><span id="donateRaised">$0</span> / <span id="donateGoal">$7</span></span>
+          </div>
+          <div class="donate-bar"><div class="donate-bar-fill" id="donateBarFill" style="width:0%;"></div></div>
+          <div class="donate-goal-sub" id="donateGoalSub">Loading…</div>
+        </div>
+
+        <a class="donate-btn" id="donateBtn" href="#" target="_blank" rel="noopener">☕ Donate on Ko-fi</a>
+        <div class="donate-note">Secure — handled by Ko-fi. You can give once; no account needed to tip.</div>
+
+        <div class="donate-embed-wrap">
+          <iframe id="kofiframe" credentialless src="https://ko-fi.com/buffoloremote/?hidefeed=true&widget=true&embed=true&preview=true" title="Donate to buffoloremote on Ko-fi" loading="lazy" height="712"></iframe>
+        </div>
       </div>
     </section>
 
     <footer class="footer">
       © <span id="year"></span> Free Education. All games are free to play.
-      <p style="margin-top:10px;font-size:12px;line-height:1.6">Portable edition · Games need an internet connection. If live announcements, admin tools, or access-code checks are unavailable here, <a href="https://freeeducation2026.buffoloremote.workers.dev/" target="_blank" rel="noopener" style="color:var(--accent-main)">open the main site</a>.</p>
-      <p id="portableStorageNotice" hidden style="margin-top:6px;font-size:12px">This browser cannot save settings here. Changes last for this session; use Export in Settings to keep a copy.</p>
     </footer>
   </div>
 
@@ -1831,33 +1950,6 @@
   </div>
 
   <script>
-    // Portable paths and storage support. Main site source stays unchanged.
-    const R2_BASE = "https://pub-861f5d731c3f4c55b0cac04a6a2ef630.r2.dev";
-    function r2Url(path) {
-      return R2_BASE + "/" + String(path).split("/").map(encodeURIComponent).join("/");
-    }
-    function portableStorage(name) {
-      try {
-        const storage = window[name];
-        const probe = '__fe_portable_probe__';
-        storage.setItem(probe, '1'); storage.removeItem(probe);
-        return storage;
-      } catch (_) {
-        const values = new Map();
-        window.feTemporaryStorage = true;
-        return {
-          get length() { return values.size; },
-          key(i) { return Array.from(values.keys())[i] ?? null; },
-          getItem(k) { return values.has(String(k)) ? values.get(String(k)) : null; },
-          setItem(k, v) { values.set(String(k), String(v)); },
-          removeItem(k) { values.delete(String(k)); },
-          clear() { values.clear(); }
-        };
-      }
-    }
-    const portableLocalStorage = portableStorage('local' + 'Storage');
-    const portableSessionStorage = portableStorage('session' + 'Storage');
-    document.getElementById('portableStorageNotice').hidden = !window.feTemporaryStorage;
     const games = [
       { title: "Moto X3M 3", folder: "Moto X3M 3", labels: "", desc: "Bike stunt levels.", tags: "bike moto" },
       { title: "Moto X3M", folder: "Moto X3M", labels: "popular", desc: "Classic bike stunt game.", tags: "bike moto" },
@@ -2094,6 +2186,7 @@
     const gameToolsRow = document.getElementById("gameToolsRow");
     const categoriesPanel = document.getElementById("categoriesPanel");
     const chatPanel = document.getElementById("chatPanel");
+    const donatePanel = document.getElementById("donatePanel");
     const chatFrame = document.getElementById("chatFrame");
     const categoryBackBar = document.getElementById("categoryBackBar");
     const categoryBackLabel = document.getElementById("categoryBackLabel");
@@ -2152,7 +2245,7 @@
 function getCurrentThemePayload() {
   const css = getComputedStyle(document.documentElement);
 
-  const hex = (css.getPropertyValue("--accent-main") || "#14b8a6").trim();
+  const hex = (css.getPropertyValue("--accent-main") || "#00ffcc").trim();
   const soft = (css.getPropertyValue("--accent-soft") || hex).trim();
   const warm = (css.getPropertyValue("--accent-warm") || soft).trim();
 
@@ -2218,6 +2311,7 @@ window.addEventListener("message", (event) => {
       if (name === "placeholder") return "placeholder";
       if (name === "categories") return "categories";
       if (name === "chat") return "chat";
+      if (name === "donate") return "donate";
       return "";
     }
 
@@ -2231,6 +2325,7 @@ window.addEventListener("message", (event) => {
       if (slug === "placeholder") return "placeholder";
       if (slug === "categories") return "categories";
       if (slug === "chat") return "chat";
+      if (slug === "donate") return "donate";
       return null;
     }
 
@@ -2239,7 +2334,7 @@ window.addEventListener("message", (event) => {
     }
 
     function getThumbSrc(folder) {
-      return r2Url("games/" + folder + "/thumb.png");
+      return "games/" + folder + "/thumb.png";
     }
 
     function updateDocumentTitle() {
@@ -2342,6 +2437,7 @@ window.addEventListener("message", (event) => {
       placeholderPanel.style.display = "none";
       if (categoriesPanel) categoriesPanel.style.display = "none";
       if (chatPanel) chatPanel.style.display = "none";
+      if (donatePanel) donatePanel.style.display = "none";
       if (categoryBackBar) categoryBackBar.style.display = "none";
       cardsRow.style.display = "none";
       cardsRow.innerHTML = "";
@@ -2370,8 +2466,14 @@ window.addEventListener("message", (event) => {
       }
 
       if (currentFilter === "chat") {
-        if (chatFrame && !chatFrame.getAttribute("src")) chatFrame.src = r2Url("games/Chat/index.html");
+        if (chatFrame && !chatFrame.getAttribute("src")) chatFrame.src = "games/Chat/index.html";
         if (chatPanel) chatPanel.style.display = "block";
+        return;
+      }
+
+      if (currentFilter === "donate") {
+        if (donatePanel) donatePanel.style.display = "block";
+        if (window.refreshDonateGoal) window.refreshDonateGoal();
         return;
       }
 
@@ -2443,7 +2545,7 @@ window.addEventListener("message", (event) => {
 
     function openGame(game, fromHistory = false) {
       currentGame = game;
-      const src = r2Url("games/" + game.folder + "/index.html");
+      const src = "games/" + game.folder + "/index.html";
 
       gameTitleEl.textContent = game.title;
       if (typeof _tabDisguiseActive === 'undefined' || !_tabDisguiseActive) {
@@ -2610,7 +2712,7 @@ window.addEventListener("message", (event) => {
             const sep = PRIORITY_FORM_URL.indexOf("?") === -1 ? "?" : "&";
             const embed = PRIORITY_FORM_URL + sep + "embedded=true";
             host.innerHTML =
-              '<iframe src="' + embed + '"></iframe>' +
+              '<iframe credentialless src="' + embed + '"></iframe>' +
               '<div style="text-align:center;margin-top:6px;">' +
               '<a class="priority-open-link" style="color:var(--text-softer);" target="_blank" rel="noopener" href="' + PRIORITY_FORM_URL + '">Open in a new tab ↗</a></div>';
           } else {
@@ -2627,13 +2729,23 @@ window.addEventListener("message", (event) => {
     document.getElementById('settingsOverlay').classList.add('open');
     // show this device's ID so the user can give it to the admin
     try {
-      let id = portableLocalStorage.getItem('siteVisitorId');
-      if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); portableLocalStorage.setItem('siteVisitorId', id); }
+      let id = localStorage.getItem('siteVisitorId');
+      if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem('siteVisitorId', id); }
       const f = document.getElementById('myIdField'); if (f) f.value = id;
-      const rc = document.getElementById('remindersToggle'); if (rc) rc.checked = portableLocalStorage.getItem('feReminders') !== '0';
+      const rc = document.getElementById('remindersToggle'); if (rc) rc.checked = localStorage.getItem('feReminders') !== '0';
+      const uf = document.getElementById('myUsernameField'); if (uf) uf.value = localStorage.getItem('siteUsername') || '';
+      const np = document.getElementById('noticePosSelect'); if (np) np.value = localStorage.getItem('noticePos') || 'top';
     } catch (e) {}
   }
-  function setReminders(on) { try { portableLocalStorage.setItem('feReminders', on ? '1' : '0'); } catch (e) {} }
+  function saveMyUsername() {
+    const uf = document.getElementById('myUsernameField'); if (!uf) return;
+    const name = (uf.value || '').trim().slice(0, 32);
+    const msg = document.getElementById('myUsernameMsg');
+    try { localStorage.setItem('siteUsername', name); } catch (e) {}
+    if (msg) { msg.textContent = name ? 'Saved! The admin will see your new username shortly.' : 'Username cleared.'; }
+    if (typeof window.adminPollNow === 'function') window.adminPollNow(); // push it to the server now
+  }
+  function setReminders(on) { try { localStorage.setItem('feReminders', on ? '1' : '0'); } catch (e) {} }
   function copyMyId() {
     const f = document.getElementById('myIdField'); if (!f) return;
     f.select();
@@ -2659,7 +2771,7 @@ window.addEventListener("message", (event) => {
     if (val.toLowerCase() === 'caca') {
       document.getElementById('earlyCodeMsg').style.color = '#22c55e';
       document.getElementById('earlyCodeMsg').textContent = '✓ Access granted!';
-      setTimeout(() => { window.location.href = r2Url('pages/indexearly.html'); }, 600);
+      setTimeout(() => { window.location.href = 'Early Access/indexearly.html'; }, 600);
     } else if (val.length >= 4) {
       document.getElementById('earlyCodeMsg').style.color = '#38bdf8';
       document.getElementById('earlyCodeMsg').textContent = 'Incorrect code.';
@@ -2716,7 +2828,8 @@ window.addEventListener("message", (event) => {
           <div onclick="applyAccentColor('#e8344a')" title="Old Red" style="width:32px;height:32px;border-radius:50%;background:#e8344a;cursor:pointer;box-shadow:0 2px 8px #e8344a55;transition:transform .15s,box-shadow .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.18)';this.style.boxShadow='0 4px 14px #e8344a88'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px #e8344a55'"></div>
           <div onclick="applyAccentColor('#38bdf8')" title="Current Blue" style="width:32px;height:32px;border-radius:50%;background:#38bdf8;cursor:pointer;box-shadow:0 2px 8px #38bdf855;transition:transform .15s,box-shadow .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.18)';this.style.boxShadow='0 4px 14px #38bdf888'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px #38bdf855'"></div>
           <div onclick="applyAccentColor('#8b5cf6')" title="Old Purple" style="width:32px;height:32px;border-radius:50%;background:#8b5cf6;cursor:pointer;box-shadow:0 2px 8px #8b5cf655;transition:transform .15s,box-shadow .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.18)';this.style.boxShadow='0 4px 14px #8b5cf688'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px #8b5cf655'"></div>
-          <div onclick="applyAccentColor('#14b8a6')" title="Current Teal" style="width:32px;height:32px;border-radius:50%;background:#14b8a6;cursor:pointer;box-shadow:0 2px 8px #14b8a655;transition:transform .15s,box-shadow .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.18)';this.style.boxShadow='0 4px 14px #14b8a688'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px #14b8a655'"></div>
+          <div onclick="applyAccentColor('#14b8a6')" title="Old Teal (Lagoon)" style="width:32px;height:32px;border-radius:50%;background:#14b8a6;cursor:pointer;box-shadow:0 2px 8px #14b8a655;transition:transform .15s,box-shadow .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.18)';this.style.boxShadow='0 4px 14px #14b8a688'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px #14b8a655'"></div>
+          <div onclick="applyAccentColor('#00ffcc')" title="Current OLO" style="width:32px;height:32px;border-radius:50%;background:#00ffcc;cursor:pointer;box-shadow:0 2px 8px #00ffcc55;transition:transform .15s,box-shadow .15s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.18)';this.style.boxShadow='0 4px 14px #00ffcc88'" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px #00ffcc55'"></div>
         </div>
         <!-- Color picker (shown by default) -->
         <div id="colorPickerPanel">
@@ -2778,8 +2891,13 @@ window.addEventListener("message", (event) => {
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;">
           <span class="sett-lbl" style="font-size:12px;color:var(--text-muted);">Favicon URL <span style="opacity:0.6;">(optional)</span></span>
-          <input class="sett-input" id="tabIconInput" type="text" placeholder="https://...">
+          <input class="sett-input" id="tabIconInput" type="text" placeholder="https://..." oninput="onTabIconUrlInput()">
         </div>
+        <label class="s-btn" style="text-align:center;cursor:pointer;">
+          Upload favicon image
+          <input type="file" accept="image/*" style="display:none;" onchange="uploadTabIcon(this)">
+        </label>
+        <span class="sett-desc" id="tabIconStatus"></span>
         <div class="tab-presets">
           <button class="tab-preset" onclick="setTabPreset('Google Classroom','https://www.gstatic.com/classroom/favicon.png')">🏫 Google Classroom</button>
           <button class="tab-preset" onclick="setTabPreset('Khan Academy','https://www.khanacademy.org/favicon.ico')">📚 Khan Academy</button>
@@ -2788,15 +2906,28 @@ window.addEventListener("message", (event) => {
           <button class="tab-preset" onclick="setTabPreset('Wikipedia','https://en.wikipedia.org/favicon.ico')">📖 Wikipedia</button>
           <button class="tab-preset" onclick="setTabPreset('Desmos','https://www.desmos.com/favicon.ico')">📐 Desmos</button>
           <button class="tab-preset" onclick="setTabPreset('Quizlet','https://quizlet.com/favicon.ico')">🗂️ Quizlet</button>
+          <button class="tab-preset" onclick="setTabPreset('Gmail','https://mail.google.com/favicon.ico')">✉️ Gmail</button>
+          <button class="tab-preset" onclick="setTabPreset('Google Drive','https://drive.google.com/favicon.ico')">📁 Google Drive</button>
+          <button class="tab-preset" onclick="setTabPreset('Canvas','https://canvas.instructure.com/favicon.ico')">🎓 Canvas</button>
           <button class="tab-preset" onclick="setTabPreset('','')">🚫 Clear Disguise</button>
         </div>
+        <span class="sett-lbl">My Presets</span>
+        <div id="customTabPresets" class="tab-presets"></div>
+        <input class="sett-input" id="tabPresetName" type="text" maxlength="40" placeholder="Name this preset" aria-label="Custom preset name">
+        <button class="s-btn" onclick="saveCustomTabPreset()">Save Current as Preset</button>
         <button class="s-btn s-accent" style="width:100%;" onclick="applyTabDisguise()">Apply Tab Disguise</button>
       </div>
 
       <!-- EMERGENCY DISGUISE -->
       <div class="sett-sec">
         <div class="sett-sec-title">Emergency Disguise</div>
-        <span class="emergency-help">Press ` to cover the screen and disguise the tab. Press it again to return.</span>
+        <span class="emergency-help">Press your emergency key to cover the screen and disguise the tab. Press it again to return.</span>
+        <div class="sett-row">
+          <span class="sett-lbl">Emergency key: <span id="emergencyKeyLabel">`</span></span>
+          <button class="s-btn" id="emergencyKeyButton" style="flex:0 0 auto;" onclick="startEmergencyKeyCapture()">Change key</button>
+        </div>
+        <button class="s-btn" onclick="resetEmergencyKey()">Reset key to `</button>
+        <span class="emergency-help" id="emergencyKeyStatus">Choose one key. Browser shortcuts and keys used while typing stay available.</span>
         <select class="sett-input" id="emergencyPreset" onchange="setEmergencyPreset(this.value)">
           <option value="classroom">Google Classroom</option>
           <option value="docs">Google Docs</option>
@@ -2834,6 +2965,16 @@ window.addEventListener("message", (event) => {
         <span class="sett-desc">Export saves your whole account — game progress, settings, and your ID — so importing on another device brings everything (including your name &amp; tier) with you.</span>
       </div>
 
+      <!-- USERNAME -->
+      <div class="sett-sec">
+        <div class="sett-sec-title">Username</div>
+        <div class="sett-btn-row">
+          <input type="text" id="myUsernameField" maxlength="32" placeholder="Pick a username" value="" style="flex:1;min-width:0;background:rgba(255,255,255,0.06);border:1px solid rgba(148,163,184,0.3);border-radius:8px;color:var(--text-main);padding:8px 10px;font-size:13px;" />
+          <button class="s-btn s-accent" onclick="saveMyUsername()">Save</button>
+        </div>
+        <span class="sett-desc" id="myUsernameMsg">This is the name others could see. You can change it anytime.</span>
+      </div>
+
       <!-- YOUR ID -->
       <div class="sett-sec">
         <div class="sett-sec-title">Your ID</div>
@@ -2842,6 +2983,18 @@ window.addEventListener("message", (event) => {
           <button class="s-btn s-accent" onclick="copyMyId()">Copy</button>
         </div>
         <span class="sett-desc">Give this ID to the admin so they can set your name or give you a tier.</span>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="sett-sec">
+        <div class="sett-sec-title">Notifications</div>
+        <select class="sett-input" id="noticePosSelect" onchange="setNoticePos(this.value)">
+          <option value="top">Top</option>
+          <option value="bottom">Bottom</option>
+          <option value="left">Top-left</option>
+          <option value="right">Top-right</option>
+        </select>
+        <span class="sett-desc">Where tips, announcements, and messages pop up.</span>
       </div>
 
       <!-- TIPS -->
@@ -2968,11 +3121,11 @@ window.addEventListener("message", (event) => {
   const SETTINGS_KEY = "fe_settings";
   let _settings = {};
   function loadSettings() {
-    try { _settings = JSON.parse(portableLocalStorage.getItem(SETTINGS_KEY) || "{}"); } catch(e) { _settings = {}; }
+    try { _settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); } catch(e) { _settings = {}; }
   }
 
   function saveSettings() {
-    portableLocalStorage.setItem(SETTINGS_KEY, JSON.stringify(_settings));
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(_settings));
   }
 
   // ── Accent color ──────────────────────────────────────────────────────────────
@@ -3092,15 +3245,93 @@ window.addEventListener("message", (event) => {
   let _tabDisguiseActive = false;
   let _tabDisguiseTitle  = '';
   let _tabDisguiseIcon   = '';
+  let _tabUploadedIcon   = '';
+
+  function onTabIconUrlInput() {
+    _tabUploadedIcon = '';
+    document.getElementById('tabIconStatus').textContent = '';
+  }
+
+  function setTabIcon(icon) {
+    _tabUploadedIcon = icon.startsWith('data:image/') ? icon : '';
+    document.getElementById('tabIconInput').value = _tabUploadedIcon ? '' : icon;
+    document.getElementById('tabIconStatus').textContent = _tabUploadedIcon ? 'Uploaded favicon selected.' : '';
+  }
 
   function setTabPreset(title, iconUrl) {
     document.getElementById('tabTitleInput').value = title;
-    document.getElementById('tabIconInput').value  = iconUrl;
+    setTabIcon(iconUrl);
+  }
+
+  function uploadTabIcon(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { alert('Choose an image file.'); return; }
+    const image = new Image();
+    const reader = new FileReader();
+    reader.onload = () => { image.src = reader.result; };
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 64;
+      const context = canvas.getContext('2d');
+      const side = Math.min(image.width, image.height);
+      context.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, 64, 64);
+      setTabIcon(canvas.toDataURL('image/png'));
+    };
+    image.onerror = () => { alert('Could not read that image.'); };
+    reader.readAsDataURL(file);
+  }
+
+  function customTabPresets() {
+    return Array.isArray(_settings.customTabPresets) ? _settings.customTabPresets : [];
+  }
+
+  function renderCustomTabPresets() {
+    const host = document.getElementById('customTabPresets');
+    host.replaceChildren();
+    for (const preset of customTabPresets()) {
+      if (!preset || typeof preset.name !== 'string' || typeof preset.title !== 'string' || typeof preset.icon !== 'string') continue;
+      const row = document.createElement('div');
+      row.className = 'tab-custom-preset';
+      const choose = document.createElement('button');
+      choose.className = 'tab-preset';
+      choose.textContent = preset.name;
+      choose.onclick = () => setTabPreset(preset.title, preset.icon);
+      const remove = document.createElement('button');
+      remove.className = 's-btn';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove ' + preset.name + ' preset');
+      remove.onclick = () => {
+        _settings.customTabPresets = customTabPresets().filter(item => item.name !== preset.name);
+        saveSettings();
+        renderCustomTabPresets();
+      };
+      row.append(choose, remove);
+      host.appendChild(row);
+    }
+  }
+
+  function saveCustomTabPreset() {
+    const name = document.getElementById('tabPresetName').value.trim();
+    const title = document.getElementById('tabTitleInput').value.trim();
+    const icon = _tabUploadedIcon || document.getElementById('tabIconInput').value.trim();
+    if (!name || !title) { alert('Enter a preset name and tab title first.'); return; }
+    const old = _settings.customTabPresets;
+    _settings.customTabPresets = customTabPresets().filter(item => item.name !== name).concat({ name, title, icon });
+    try {
+      saveSettings();
+      document.getElementById('tabPresetName').value = '';
+      renderCustomTabPresets();
+    } catch (err) {
+      _settings.customTabPresets = old;
+      alert('Could not save the preset. Your browser storage may be full.');
+    }
   }
 
   function applyTabDisguise() {
     const title = document.getElementById('tabTitleInput').value.trim();
-    const icon  = document.getElementById('tabIconInput').value.trim();
+    const icon  = _tabUploadedIcon || document.getElementById('tabIconInput').value.trim();
     _tabDisguiseTitle  = title;
     _tabDisguiseIcon   = icon;
     _tabDisguiseActive = !!title;
@@ -3110,7 +3341,7 @@ window.addEventListener("message", (event) => {
     updateDocumentTitle();
     let link = document.querySelector("link[rel~='icon']");
     if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
-    link.href = icon || 'https://freeeducation2026.buffoloremote.workers.dev/favicon.ico';
+    link.href = icon || '/favicon.ico';
   }
 
   function updateDocumentTitle() {
@@ -3133,6 +3364,69 @@ window.addEventListener("message", (event) => {
   let _emergencyAutoActivated = false;
   let _emergencyPreviousTitle = '';
   let _emergencyPreviousIcon = null;
+  let _emergencyCapturingKey = false;
+
+  function emergencyKeyCode() {
+    return _settings.emergencyKeyCode || 'Backquote';
+  }
+
+  function updateEmergencyKeyLabel() {
+    document.getElementById('emergencyKeyLabel').textContent = _settings.emergencyKeyLabel || '`';
+  }
+
+  function stopEmergencyKeyCapture() {
+    _emergencyCapturingKey = false;
+    document.removeEventListener('keydown', captureEmergencyKey, true);
+    document.getElementById('emergencyKeyButton').textContent = 'Change key';
+  }
+
+  function startEmergencyKeyCapture() {
+    if (_emergencyCapturingKey) return;
+    _emergencyCapturingKey = true;
+    document.getElementById('emergencyKeyButton').textContent = 'Press a key…';
+    document.getElementById('emergencyKeyStatus').textContent = 'Press one key now. Escape cancels.';
+    document.addEventListener('keydown', captureEmergencyKey, true);
+  }
+
+  function captureEmergencyKey(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      stopEmergencyKeyCapture();
+      document.getElementById('emergencyKeyStatus').textContent = 'Key change canceled.';
+      return;
+    }
+    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey ||
+        ['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(event.key)) {
+      document.getElementById('emergencyKeyStatus').textContent = 'Choose one non-modifier key. Escape cancels.';
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const previousCode = _settings.emergencyKeyCode;
+    const previousLabel = _settings.emergencyKeyLabel;
+    _settings.emergencyKeyCode = event.code || event.key;
+    _settings.emergencyKeyLabel = event.key === ' ' ? 'Space' : (event.key === 'Dead' ? event.code : event.key);
+    try {
+      saveSettings();
+      updateEmergencyKeyLabel();
+      document.getElementById('emergencyKeyStatus').textContent = 'Emergency key saved.';
+    } catch (err) {
+      _settings.emergencyKeyCode = previousCode;
+      _settings.emergencyKeyLabel = previousLabel;
+      document.getElementById('emergencyKeyStatus').textContent = 'Could not save the key.';
+    }
+    stopEmergencyKeyCapture();
+  }
+
+  function resetEmergencyKey() {
+    if (_emergencyCapturingKey) stopEmergencyKeyCapture();
+    delete _settings.emergencyKeyCode;
+    delete _settings.emergencyKeyLabel;
+    saveSettings();
+    updateEmergencyKeyLabel();
+    document.getElementById('emergencyKeyStatus').textContent = 'Emergency key reset to `.';
+  }
 
   function emergencyIconLink() {
     let link = document.querySelector("link[rel~='icon']");
@@ -3212,7 +3506,7 @@ window.addEventListener("message", (event) => {
     screen.focus();
     screen.setAttribute('aria-hidden', 'false');
     document.title = document.getElementById('emergencyTitle').value.trim() || EMERGENCY_PRESETS[preset]?.title || 'Document';
-    emergencyIconLink().href = document.getElementById('emergencyIcon').value.trim() || EMERGENCY_PRESETS[preset]?.icon || 'https://freeeducation2026.buffoloremote.workers.dev/favicon.ico';
+    emergencyIconLink().href = document.getElementById('emergencyIcon').value.trim() || EMERGENCY_PRESETS[preset]?.icon || '/favicon.ico';
     _emergencyActive = true;
     _emergencyAutoActivated = auto;
   }
@@ -3231,7 +3525,8 @@ window.addEventListener("message", (event) => {
   }
 
   function emergencyKeydown(event) {
-    if (event.key !== '`' || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (_emergencyCapturingKey || (event.code || event.key) !== emergencyKeyCode() ||
+        event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
     const target = event.target;
     if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
     event.preventDefault();
@@ -3257,14 +3552,14 @@ window.addEventListener("message", (event) => {
   const EXPORT_SKIP = { adminSecretRemember: 1, shutdownBypassCode: 1, adminShutdownDraft: 1 };
   function exportData() {
     const data = {};
-    for (let i = 0; i < portableLocalStorage.length; i++) {
-      const k = portableLocalStorage.key(i);
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
       if (EXPORT_SKIP[k]) continue;
-      data[k] = portableLocalStorage.getItem(k);
+      data[k] = localStorage.getItem(k);
     }
     // make sure the account ID travels with the backup, so your name/tier follow you
-    let id = portableLocalStorage.getItem('siteVisitorId');
-    if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); portableLocalStorage.setItem('siteVisitorId', id); }
+    let id = localStorage.getItem('siteVisitorId');
+    if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem('siteVisitorId', id); }
     data.siteVisitorId = id;
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url  = URL.createObjectURL(blob);
@@ -3283,7 +3578,7 @@ window.addEventListener("message", (event) => {
       try {
         const data = JSON.parse(ev.target.result);
         if (!data || typeof data !== 'object') throw new Error('bad');
-        Object.entries(data).forEach(([k, v]) => { if (typeof v === 'string') portableLocalStorage.setItem(k, v); });
+        Object.entries(data).forEach(([k, v]) => { if (typeof v === 'string') localStorage.setItem(k, v); });
         alert('✅ Account imported! Reloading so your name, tier and progress take effect…');
         location.reload();
       } catch(err) { alert('❌ Invalid backup file.'); }
@@ -3300,9 +3595,9 @@ window.addEventListener("message", (event) => {
     if (s.accentColor) {
       applyAccentColor(s.accentColor);
     } else {
-      syncSwatches('#14b8a6');
-      document.getElementById('colorHexInput').value = '#14b8a6';
-      document.getElementById('colorPickerNative').value = '#14b8a6';
+      syncSwatches('#00ffcc');
+      document.getElementById('colorHexInput').value = '#00ffcc';
+      document.getElementById('colorPickerNative').value = '#00ffcc';
     }
 
     applyLightMode(!!s.lightMode);
@@ -3310,7 +3605,7 @@ window.addEventListener("message", (event) => {
 
     if (s.tabTitle) {
       document.getElementById('tabTitleInput').value = s.tabTitle || '';
-      document.getElementById('tabIconInput').value  = s.tabIcon  || '';
+      setTabIcon(s.tabIcon || '');
       _tabDisguiseTitle  = s.tabTitle || '';
       _tabDisguiseIcon   = s.tabIcon  || '';
       _tabDisguiseActive = !!s.tabTitle;
@@ -3319,6 +3614,8 @@ window.addEventListener("message", (event) => {
       if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
       if (s.tabIcon) link.href = s.tabIcon;
     }
+    renderCustomTabPresets();
+    updateEmergencyKeyLabel();
 
     const preset = EMERGENCY_PRESETS[s.emergencyPreset] ? s.emergencyPreset : (s.emergencyPreset === 'custom' ? 'custom' : 'classroom');
     document.getElementById('emergencyPreset').value = preset;
@@ -3328,7 +3625,7 @@ window.addEventListener("message", (event) => {
     document.getElementById('emergencyStay').checked = !!s.emergencyStay;
     document.getElementById('emergencyUploadStatus').textContent = s.emergencyImage ? 'Screenshot saved on this device.' : '';
 
-    cpSyncFromHex(s.accentColor || '#14b8a6');
+    cpSyncFromHex(s.accentColor || '#00ffcc');
     cpInit();
   }
   </script>
@@ -3422,6 +3719,26 @@ window.addEventListener("message", (event) => {
     .admin-tag { font-size: 9px; padding: 1px 5px; border-radius: 999px; background: rgba(71,141,137,0.3); color: #d1fae5; margin-left: 4px; }
 
     /* per-person moderation cards in the Live tab */
+    /* visitors filters / grid */
+    .admin-vfilters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    #adminPanel .admin-vfilter { background: rgba(255,255,255,0.06); border: 1px solid rgba(148,163,184,0.2); border-radius: 999px; color: var(--text-muted); font-size: 11px; padding: 4px 9px; margin: 0; cursor: pointer; }
+    #adminPanel .admin-vfilter.active { background: var(--accent-main); color: #fff; border-color: transparent; }
+    .admin-vbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 11px; }
+    .admin-grid-pick { color: var(--text-muted); }
+    #adminPanel .admin-grid-pick select { width: auto; margin: 0 0 0 4px; padding: 2px 4px; font-size: 11px; }
+    .admin-visitors-grid { display: grid; gap: 8px; }
+    .admin-visitors-grid.cols-1 { grid-template-columns: 1fr; }
+    .admin-visitors-grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .admin-visitors-grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .admin-visitors-grid.cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .admin-visitors-grid .admin-person { margin-bottom: 0; }
+    /* usage gauge */
+    .usage-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.15); border-radius: 10px; padding: 10px 12px; }
+    .usage-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    .usage-track { background: rgba(255,255,255,0.06); border-radius: 999px; height: 10px; overflow: hidden; }
+    .usage-fill { height: 10px; border-radius: 999px; background: var(--accent-main); transition: width .3s; }
+    .usage-fill.warn { background: #eab308; }
+    .usage-fill.over { background: #b91c1c; }
     .admin-person { background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.15); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
     .admin-person-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .admin-person-name { font-size: 13px; font-weight: 600; color: #fff; }
@@ -3430,7 +3747,15 @@ window.addEventListener("message", (event) => {
     .admin-person-rename .admin-rename-input { flex: 1; margin: 0; padding: 5px 8px; }
     #adminPanel .admin-person-rename button { margin: 0; padding: 5px 9px; }
     .admin-person-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .admin-shut-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding: 8px; border: 1px solid rgba(185,28,28,0.35); border-radius: 8px; background: rgba(185,28,28,0.08); }
+    .admin-shut-box .admin-shut-input { flex: 1 1 160px; min-width: 120px; margin: 0; padding: 5px 8px; font-size: 12px; }
+    #adminPanel .admin-shut-box button { margin: 0; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+    .admin-shut-box .admin-shut-live { flex: 1 1 100%; font-size: 12px; color: #fecaca; font-weight: 600; }
+    .admin-shut-box .admin-shut-more { flex: 0 0 auto; font-size: 11px; color: var(--text-softer); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
     #adminPanel .admin-person-actions button { margin: 0; padding: 4px 8px; font-size: 11px; font-weight: 500; }
+    .admin-person-control { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; align-items: center; }
+    #adminPanel .admin-person-control select { width: auto; max-width: 150px; margin: 0; padding: 4px 6px; font-size: 11px; }
+    #adminPanel .admin-person-control button { margin: 0; padding: 4px 8px; font-size: 11px; font-weight: 500; }
     .admin-person-dm { display: flex; gap: 6px; margin-top: 8px; }
     .admin-person-dm .admin-dm-input { flex: 1; margin: 0; padding: 5px 8px; }
     #adminPanel .admin-person-dm button { margin: 0; padding: 5px 10px; }
@@ -3460,23 +3785,28 @@ window.addEventListener("message", (event) => {
     #personalOverlay .p-box { max-width: 500px; }
     #personalOverlayIcon { font-size: 46px; margin-bottom: 14px; }
     #personalOverlayText { font-size: 18px; line-height: 1.6; white-space: pre-wrap; }
-    #feToast {
-      display: none; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10000;
-      max-width: 82vw; background: #0b0f16; color: #f9fafb; border: 1px solid var(--accent-main);
-      border-radius: 12px; padding: 11px 16px; font-size: 14px; line-height: 1.5; box-shadow: 0 12px 34px rgba(0,0,0,0.6);
+    /* ===== unified notices (tips, announcements, per-person messages all share this look) ===== */
+    /* rounded, translucent, a bit of the theme color — like the bar at the top of a game */
+    .fe-notice {
+      display: none; position: fixed; z-index: 10000; max-width: min(520px, 88vw);
+      color: #fff; font-size: 14px; line-height: 1.5; padding: 11px 16px; border-radius: 14px;
+      background: color-mix(in srgb, var(--accent-main) 82%, #0b0f16);
+      border: 1px solid color-mix(in srgb, var(--accent-warm) 60%, transparent);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
-    /* persistent announcement banner */
-    #announceBanner {
-      display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 9997;
-      background: linear-gradient(90deg, var(--accent-main), var(--accent-soft, var(--accent-main)));
-      color: #fff; padding: 10px 44px 10px 16px; font-size: 14px; line-height: 1.45; text-align: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-    }
+    /* positions (applied from the Notifications setting) */
+    .fe-notice.pos-top    { top: 14px; left: 50%; transform: translateX(-50%); }
+    .fe-notice.pos-bottom { bottom: 14px; left: 50%; transform: translateX(-50%); }
+    .fe-notice.pos-left   { top: 14px; left: 14px; }
+    .fe-notice.pos-right  { top: 14px; right: 14px; }
+    #feToast { }
+    /* persistent announcement banner — same look, with a close button */
+    #announceBanner { padding-right: 40px; text-align: center; }
     #announceBannerText { white-space: pre-wrap; }
     #announceBannerClose {
-      position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
-      background: rgba(0,0,0,0.25); border: none; color: #fff; border-radius: 999px;
-      width: 24px; height: 24px; font-size: 13px; cursor: pointer;
+      position: absolute; top: 6px; right: 8px;
+      background: rgba(0,0,0,0.28); border: none; color: #fff; border-radius: 999px;
+      width: 22px; height: 22px; font-size: 12px; cursor: pointer;
     }
     /* read-only "Viewer" tier live panel */
     #viewerPanel {
@@ -3591,7 +3921,7 @@ window.addEventListener("message", (event) => {
         <div class="admin-tabs">
           <button class="admin-tab-btn" data-admintab="overview" onclick="showAdminTab('overview')">📊 Overview</button>
           <button class="admin-tab-btn" data-admintab="visitors" onclick="showAdminTab('visitors')">👥 Live</button>
-          <button class="admin-tab-btn" data-admintab="history" onclick="showAdminTab('history')">📅 History</button>
+          <button class="admin-tab-btn" data-admintab="analytics" onclick="showAdminTab('analytics')">📈 Analytics</button>
           <button class="admin-tab-btn" data-admintab="announce" onclick="showAdminTab('announce')">📢 Announce</button>
           <button class="admin-tab-btn" data-admintab="shutdown" onclick="showAdminTab('shutdown')">🔒 Shutdown</button>
           <button class="admin-tab-btn" data-admintab="cheats" onclick="showAdminTab('cheats')">⛏️ Cheats</button>
@@ -3613,25 +3943,70 @@ window.addEventListener("message", (event) => {
 
         <!-- Live visitors -->
         <div class="admin-tab-content" data-admintabcontent="visitors">
-          <h4 style="margin-top:0;">On the site right now</h4>
-          <div class="admin-list" id="adminVisitorsList">Loading...</div>
-          <div class="admin-muted" style="margin-top:8px;">Updates every 10 seconds while this panel is open.</div>
+          <input type="text" id="visitorSearch" placeholder="🔍 Search name, nickname, ID, game…" oninput="renderVisitors()" style="width:100%;margin-bottom:8px;" />
+          <div class="admin-vfilters" id="visitorFilters"></div>
+          <div class="admin-vbar">
+            <span class="admin-muted" id="visitorCountLabel"></span>
+            <span class="admin-grid-pick">Per row:
+              <select id="visitorCols" onchange="setVisitorCols(this.value)">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+              </select>
+            </span>
+          </div>
+          <div class="admin-list admin-visitors-grid" id="adminVisitorsList">Loading...</div>
+          <div class="admin-muted" style="margin-top:8px;">Live view refreshes every 2s; the list updates without losing your place.</div>
         </div>
 
-        <!-- History -->
-        <div class="admin-tab-content" data-admintabcontent="history">
+        <!-- Analytics -->
+        <div class="admin-tab-content" data-admintabcontent="analytics">
+          <div id="usageGauge" style="margin-bottom:12px;"></div>
+          <h4 style="margin-top:0;">Right now</h4>
+          <div class="admin-metrics" id="anNowMetrics"></div>
+          <h4>Where everyone is</h4>
+          <div id="anStateBars"></div>
+          <h4>Games being played now</h4>
+          <div class="admin-list" id="anGamesNow"></div>
+          <h4>Visitors</h4>
+          <div class="admin-metrics" id="anVisitorMetrics"></div>
+          <h4>Most played — today</h4>
+          <div class="admin-list" id="anTopToday"></div>
+          <h4>Most played — this week</h4>
+          <div class="admin-list" id="anTopWeek"></div>
+          <h4>Most played — this month</h4>
+          <div class="admin-list" id="anTopMonth"></div>
+          <h4>History</h4>
           <div class="admin-metrics" id="adminHistorySummary"></div>
           <h4>Visitors per day (last 14 days)</h4>
           <div id="adminHistoryBars"></div>
           <h4>Most played yesterday</h4>
           <div class="admin-list" id="adminTopGamesYesterday"></div>
+          <div class="admin-row" style="margin-top:10px;justify-content:space-between;">
+            <span id="anUpdatedAt" class="admin-muted"></span>
+            <button class="ghost" onclick="loadAnalytics()">Refresh</button>
+          </div>
         </div>
 
         <!-- Announce -->
         <div class="admin-tab-content" data-admintabcontent="announce">
           <div id="broadcastStatusBar" style="margin-bottom:10px;"></div>
           <h4 style="margin-top:0;">📢 Announce to everyone</h4>
-          <div class="admin-muted" style="margin-bottom:6px;">Shows as a banner for every visitor (appears within a few seconds, no refresh). They can dismiss it with ✕.</div>
+          <div class="admin-muted" style="margin-bottom:6px;">Shows as a banner (appears within a few seconds, no refresh). They can dismiss it with ✕.</div>
+          <h4 style="margin-top:0;">Who to announce to</h4>
+          <div class="admin-row">
+            <select id="annWhoType" onchange="onAnnWhoChange()">
+              <option value="all">Everyone</option>
+              <option value="anygame">Anyone in a game</option>
+              <option value="game">People on a specific game…</option>
+              <option value="state:playing">People playing (not idle)</option>
+              <option value="state:idle">Idle people</option>
+              <option value="state:othertab">People on another tab</option>
+              <option value="nick">People I nicknamed</option>
+              <option value="person">One person (by ID)…</option>
+            </select>
+          </div>
+          <div class="admin-row" id="annWhoExtra" style="display:none;"></div>
+          <div id="annRulesList" style="margin:6px 0;"></div>
+          <h4 style="margin-top:0;">Message</h4>
           <textarea id="broadcastMessage" placeholder="e.g. New games added! Check the New Games tab."></textarea>
           <h4>How long</h4>
           <div class="admin-row">
@@ -3657,7 +4032,23 @@ window.addEventListener("message", (event) => {
         <div class="admin-tab-content" data-admintabcontent="shutdown">
           <div id="adminShutdownStatus" style="margin-bottom:10px;"></div>
 
-          <h4 style="margin-top:0;">Message visitors see</h4>
+          <h4 style="margin-top:0;">Who to shut down</h4>
+          <div class="admin-row">
+            <select id="shutWhoType" onchange="onShutWhoChange()">
+              <option value="all">Everyone</option>
+              <option value="anygame">Anyone in a game</option>
+              <option value="game">People on a specific game…</option>
+              <option value="state:playing">People playing (not idle)</option>
+              <option value="state:idle">Idle people</option>
+              <option value="state:othertab">People on another tab</option>
+              <option value="nick">People I nicknamed</option>
+              <option value="person">One person (by ID)…</option>
+            </select>
+          </div>
+          <div class="admin-row" id="shutWhoExtra" style="display:none;"></div>
+          <div id="shutRulesList" style="margin:6px 0;"></div>
+
+          <h4 style="margin-top:0;">Message they see</h4>
           <textarea id="shutdownMessage" placeholder="e.g. {site_name} is down for {reason}. Back in {time_left}!"></textarea>
           <div id="adminVarChips"></div>
           <div class="admin-muted" style="margin-bottom:4px;">Preview:</div>
@@ -3696,20 +4087,40 @@ window.addEventListener("message", (event) => {
 
         <!-- Cheats -->
         <div class="admin-tab-content" data-admintabcontent="cheats">
-          <h4 style="margin-top:0;">Cheat / modded game versions</h4>
-          <div class="admin-muted" style="line-height:1.6;">
-            <b>Any game</b> can have a cheat version. Drop a modded <code>hacked.html</code> into that game's folder
-            (e.g. <code>games/&lt;Game Name&gt;/hacked.html</code>) and push. A "⚡ Cheat version" toggle then appears
-            automatically in the 🎮 in-game menu for you and anyone you gave the <b>Game hacks</b> perk. The normal
-            game stays the default for everyone else.
+          <h4 style="margin-top:0;">Games with a cheat client</h4>
+          <div class="admin-muted" style="margin-bottom:6px;">Turn one on and opening that game loads the cheat version (for you / anyone with the Game-hacks perk). Everyone else gets the normal game.</div>
+          <div class="admin-list" id="cheatClientList"></div>
+          <div class="admin-muted" id="cheatStatus" style="line-height:1.5;margin-top:6px;"></div>
+
+          <h4>Global cheats</h4>
+          <div class="admin-muted" style="margin-bottom:6px;">These affect whatever game you have open right now (experimental — works on many games, not all).</div>
+          <div id="cheatGlobals">
+            <label class="hacks-row">⏩ Speed
+              <input type="range" id="cgSpeed" min="0.25" max="8" step="0.25" value="1" oninput="applyHackSpeed(this.value)">
+              <span id="cgSpeedVal">1x</span>
+            </label>
+            <label class="hacks-row">🔍 Zoom
+              <input type="range" id="cgZoom" min="0.5" max="3" step="0.1" value="1" oninput="applyHackZoom(this.value)">
+              <span id="cgZoomVal">1x</span>
+            </label>
+            <div class="hacks-row">
+              <label><input type="checkbox" id="cgAuto" onchange="toggleAutoClick(this.checked)"> 🖱️ Auto-click</label>
+              <input type="number" id="cgCps" min="1" max="50" value="10" style="width:52px;" oninput="updateAutoClickRate(this.value)"> /s
+            </div>
+            <div class="hacks-row">
+              <label><input type="checkbox" id="cgMute" onchange="toggleHackMute(this.checked)"> 🔇 Mute game</label>
+              <button onclick="toggleHackPause()" id="cgPauseBtn">⏸ Freeze</button>
+              <button onclick="hackScreenshot()">📸 Screenshot</button>
+              <button class="ghost" onclick="resetHacks()">↺ Reset</button>
+            </div>
           </div>
-          <div class="admin-muted" id="cheatStatus" style="line-height:1.6;margin-top:8px;"></div>
-          <h4>Where to get them</h4>
+
+          <h4>Where to get cheat clients</h4>
           <div class="admin-muted" style="line-height:1.7;">
-            Eaglercraft (Minecraft) hacked clients: search GitHub for <b>"eaglercraft hacked client"</b> /
-            <code>EaglerClientArchive</code>. Browser-game mods &amp; trainers: <b>GitHub</b> (search the game name + "mod"/"hacked"),
-            <b>GreasyFork</b> (userscripts), and unblocked-games repos that ship "hacked" folders.
-            <br><span style="color:#fca5a5;">⚠ Vet anything you download — "cheat client" files can hide malware. Only add files you trust, and open them once yourself first.</span>
+            Add a game by dropping a modded <code>hacked.html</code> into its folder, then add its name to the list in the code.
+            Eaglercraft (Minecraft): GitHub <b>"eaglercraft hacked client"</b> / <code>EaglerClientArchive</code>. Other games:
+            <b>GitHub</b> (game name + "mod"/"hacked"), <b>GreasyFork</b> userscripts, unblocked-games "hacked" repos.
+            <br><span style="color:#fca5a5;">⚠ Vet anything you download — "cheat client" files can hide malware. Open it yourself once first.</span>
           </div>
         </div>
 
@@ -3726,6 +4137,16 @@ window.addEventListener("message", (event) => {
 
           <h4>Account</h4>
           <button class="ghost" onclick="logoutAdmin()">Log out / forget password on this device</button>
+
+          <h4>Donations (the ❤️ Donate tab)</h4>
+          <div class="admin-muted" style="margin-bottom:8px;">Update how much you've raised this month — the goal bar on the Donate tab fills to match. Resets to $0 automatically each month.</div>
+          <div class="admin-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:5px;">Raised this month $<input type="number" id="donateRaisedInput" min="0" step="0.5" style="width:90px;margin:0;padding:5px 7px;" /></label>
+            <label style="display:flex;align-items:center;gap:5px;">Goal $<input type="number" id="donateGoalInput" min="1" step="1" style="width:70px;margin:0;padding:5px 7px;" /></label>
+            <button onclick="saveDonate()">Save</button>
+          </div>
+          <div class="admin-muted" id="donateAdminMsg" style="margin-top:6px;"></div>
+          <div class="admin-muted" style="margin-top:4px;">Ko-fi link: edit <code>KOFI_NAME</code> near the top of the site script (search it in index.html).</div>
 
           <h4>Data</h4>
           <button class="ghost" onclick="resetAdminStats()">Reset all visitor stats</button>
@@ -3758,10 +4179,10 @@ window.addEventListener("message", (event) => {
   </div>
 
   <!-- Little popup for admin messages / notices to a visitor -->
-  <div id="feToast"></div>
+  <div id="feToast" class="fe-notice pos-top"></div>
 
   <!-- Persistent announcement banner (shown to everyone until it expires or they dismiss it) -->
-  <div id="announceBanner">
+  <div id="announceBanner" class="fe-notice pos-top">
     <span id="announceBannerText"></span>
     <button id="announceBannerClose" onclick="dismissAnnounce()" title="Dismiss">✕</button>
   </div>
@@ -3815,12 +4236,12 @@ window.addEventListener("message", (event) => {
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
         });
       }
-      function lsGet(k) { try { return portableLocalStorage.getItem(k); } catch (e) { return null; } }
-      function lsSet(k, v) { try { portableLocalStorage.setItem(k, v); } catch (e) {} }
-      function lsDel(k) { try { portableLocalStorage.removeItem(k); } catch (e) {} }
-      function ssGet(k) { try { return portableSessionStorage.getItem(k); } catch (e) { return null; } }
-      function ssSet(k, v) { try { portableSessionStorage.setItem(k, v); } catch (e) {} }
-      function ssDel(k) { try { portableSessionStorage.removeItem(k); } catch (e) {} }
+      function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+      function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+      function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+      function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
       function uuid() {
         return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2));
       }
@@ -3872,7 +4293,7 @@ window.addEventListener("message", (event) => {
         });
       }
 
-      // ---------- login ("remember me" = portableLocalStorage, otherwise just this tab) ----------
+      // ---------- login ("remember me" = localStorage, otherwise just this tab) ----------
       function getAdminSecret() { return lsGet('adminSecretRemember') || ssGet('adminSecret') || ''; }
       function setAdminSecret(v, remember) {
         if (remember) { lsSet('adminSecretRemember', v); ssDel('adminSecret'); }
@@ -3945,7 +4366,7 @@ window.addEventListener("message", (event) => {
       }
 
       // Tab mode: hide the normal site sections and show the admin page instead
-      const SITE_SECTION_IDS = ['homePanel', 'suggestionsPanel', 'linksPanel', 'placeholderPanel', 'categoriesPanel', 'chatPanel', 'categoryBackBar', 'cardsRow', 'gameToolsRow', 'searchBox'];
+      const SITE_SECTION_IDS = ['homePanel', 'suggestionsPanel', 'linksPanel', 'placeholderPanel', 'categoriesPanel', 'chatPanel', 'donatePanel', 'categoryBackBar', 'cardsRow', 'gameToolsRow', 'searchBox'];
       function enterAdminTabPage() {
         adminTabActive = true;
         SITE_SECTION_IDS.forEach(function(id) { const el = $(id); if (el) el.style.display = 'none'; });
@@ -3971,6 +4392,8 @@ window.addEventListener("message", (event) => {
       }
 
       window.openAdminPanel = function() {
+        // No admin on a deployment with no password set (e.g. the 2026 mirror link).
+        if (typeof siteStatus !== 'undefined' && siteStatus && siteStatus.adminAvailable === false) return;
         fullyClosed = false;
         if (getPanelMode() === 'tab') {
           enterAdminTabPage();
@@ -4054,6 +4477,8 @@ window.addEventListener("message", (event) => {
       if (searchTriggerEl) {
         searchTriggerEl.addEventListener('input', function(e) {
           if (e.target.value.trim().toLowerCase() === 'admin') {
+            // Admin is disabled on any deployment with no password set (e.g. the 2026 mirror link).
+            if (typeof siteStatus !== 'undefined' && siteStatus && siteStatus.adminAvailable === false) return;
             e.target.value = '';
             if (typeof createCards === 'function') createCards();
             e.target.blur();
@@ -4085,7 +4510,7 @@ window.addEventListener("message", (event) => {
         msg.textContent = 'Checking...';
         try {
           for (let i = 0; i < candidates.length; i++) {
-            const res = await fetch('https://freeeducation2026.buffoloremote.workers.dev/api/admin/analytics', { headers: adminHeaders(candidates[i]), cache: 'no-store' });
+            const res = await fetch('/api/admin/analytics', { headers: adminHeaders(candidates[i]), cache: 'no-store' });
             if (res.ok) {
               setAdminSecret(candidates[i], remember);
               input.value = '';
@@ -4135,15 +4560,35 @@ window.addEventListener("message", (event) => {
         document.querySelectorAll('.admin-tab-content').forEach(function(c) { c.classList.toggle('active', c.dataset.admintabcontent === name); });
         if (name === 'cheats') syncCheatsUI();
         if (name === 'shutdown') renderShutdownAdmin();
-        if (name === 'announce') renderBroadcastAdmin();
+        if (name === 'announce') { renderBroadcastAdmin(); loadRules(); }
+        if (name === 'shutdown') loadRules();
+        if (name === 'visitors') renderVisitors();
+        if (name === 'analytics' && lastAnalytics) renderAnalyticsTab(lastAnalytics);
+        if (name === 'settings') loadDonateAdmin();
       };
 
       // ---------- analytics ----------
       let lastAnalytics = null;
       const PAGE_NAMES = { home: 'Home', popular: 'Popular', new: 'New Games', all: 'All Games A–Z', suggestions: 'Suggestions', links: 'Links', placeholder: 'Web', chat: 'Chat', categories: 'Categories', admin: 'Admin panel' };
-      const MOD_LABELS = { pause: 'paused', block: 'blocked', nogames: 'no games' };
-      const STATE_LABELS = { playing: '🎮 playing', 'game-idle': '🎮 AFK in game', 'game-hidden': '🎮 game in background', browsing: '📄 browsing', idle: '💤 idle', hidden: '🙈 tab hidden' };
+      const MOD_LABELS = { pause: 'screen shut', block: 'screen shut', nogames: 'no games' };
+      const STATE_LABELS = {
+        playing:     '🎮 Playing',
+        'game-idle': '🎮 In game · not touching it',
+        'game-bg':   '🎮 Game open · on another tab',
+        browsing:    '📄 On the site',
+        'page-idle': '📄 On the site · not touching it',
+        'other-tab': '🔀 Tab open · on another tab',
+        offline:     '⚫ Offline',
+      };
       const ROLE_LABELS = { vip: '⭐ VIP', viewer: '👁 Viewer' };
+      // which filter bucket a state belongs to
+      function stateGroup(st) {
+        if (st === 'offline') return 'offline';
+        if (st === 'playing' || st === 'game-idle') return 'playing';
+        if (st === 'other-tab' || st === 'game-bg') return 'othertab';
+        if (st === 'page-idle') return 'idle';
+        return 'onsite';
+      }
 
       // country code -> flag emoji
       function flagOf(cc) {
@@ -4185,6 +4630,17 @@ window.addEventListener("message", (event) => {
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function() { t.style.display = 'none'; }, ms || 5000);
       }
+      // where all notices (tips / announcements / messages) appear — shared by every notice
+      window.applyNoticePos = function() {
+        const pos = lsGet('noticePos') || 'top';
+        const cls = 'pos-' + (['top', 'bottom', 'left', 'right'].indexOf(pos) >= 0 ? pos : 'top');
+        ['feToast', 'announceBanner'].forEach(function(id) {
+          const el = $(id); if (!el) return;
+          el.classList.remove('pos-top', 'pos-bottom', 'pos-left', 'pos-right');
+          el.classList.add(cls);
+        });
+      };
+      window.setNoticePos = function(pos) { lsSet('noticePos', pos); applyNoticePos(); };
 
       function panelVisible() {
         return isLoggedIn() && (getPanelMode() === 'tab' ? adminTabActive : panelState === 'open');
@@ -4210,113 +4666,226 @@ window.addEventListener("message", (event) => {
         }).join('');
       }
 
+      // ----- coordinator: loadAnalytics calls this with the server data -----
       function renderAnalytics(d) {
+        renderOverview(d);
+        renderVisitors();      // reads lastAnalytics (set by loadAnalytics before this)
+        renderAnalyticsTab(d);
+        renderHistory(d);
+      }
+
+      function renderOverview(d) {
         const now = d.serverNow || Date.now();
         const days = d.last14Days || [];
         const today = days[0] || { visits: 0, newVisitors: 0 };
-        const yest = days[1] || { visits: 0, newVisitors: 0 };
-        const sum = function(arr) { return arr.reduce(function(a, x) { return a + x.visits; }, 0); };
-        const week = sum(days.slice(0, 7)), twoWeeks = sum(days);
-        const sessions = d.activeSessions || [];
-        const avgTime = sessions.length ? sessions.reduce(function(a, s) { return a + (s.lastSeen - s.firstSeen); }, 0) / sessions.length : 0;
-
         $('adminMetrics').innerHTML = metricCards([
-          ['Online now', d.activeNow, (d.activeTabs || 0) + ' tab' + (d.activeTabs === 1 ? '' : 's') + ' open'],
-          ['Actually playing', d.playingNow || 0, 'looking at a game now'],
-          ['Idle / AFK', d.idleNow || 0, 'tab left open or hidden'],
-          ['Visitors today', today.visits, today.newVisitors + ' first-time'],
-          ['Yesterday', yest.visits, yest.newVisitors + ' first-time'],
-          ['Last 7 days', week, 'daily visitors added up'],
+          ['Online now', d.onlineNow || 0, 'on the tab right now'],
+          ['Playing a game', d.playingNow || 0, 'on a game right now'],
+          ['Idle / other tab', d.otherTabNow || 0, 'tab open, switched away'],
+          ['On site, no game', d.onSiteNotGame || 0, 'on a page right now'],
+          ['Offline (known)', d.offlineCount || 0, 'played before, not on now'],
+          ['Visitors today', d.visitorsToday || today.visits || 0, (d.newToday || 0) + ' first-time'],
           ['All-time visitors', d.uniqueVisitorsAllTime || 0, (d.totalVisitsAllTime || 0) + ' visits total'],
-          ['Most at once', d.peakConcurrent || 0, d.peakAt ? new Date(d.peakAt).toLocaleString([], { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''],
-          ['Avg time on site', fmtDuration(avgTime), 'people online now'],
         ]);
         $('adminTopGames').innerHTML = gamesList(d.topGamesToday);
         $('adminWeekBars').innerHTML = barsHtml(days.slice(0, 7).reverse().map(function(x) { return { label: dayLabel(x.date), value: x.visits }; }));
+        if ($('adminUpdatedAt')) $('adminUpdatedAt').textContent = 'Updated ' + new Date().toLocaleTimeString() + (d.timeZone ? ' · days in ' + d.timeZone : '');
+      }
 
-        $('adminVisitorsList').innerHTML = sessions.length ? sessions.map(function(s) {
-          const where = s.kind === 'game' ? (s.page || 'a game') : (PAGE_NAMES[s.page] || s.page || 'Home');
-          const stateLabel = STATE_LABELS[s.state] || (s.kind === 'game' ? '🎮 playing' : '📄 browsing');
-          const what = stateLabel + ' · ' + escapeHtml(where); // stateLabel is a safe literal; where is escaped
-          const vid = escapeHtml(s.visitorId);
-          const sid = escapeHtml(s.sid || '');
-          const m = s.meta || {};
-          const ua = parseUA(m.ua);
-          const modBadge = s.mod && s.mod !== 'none'
-            ? '<span class="admin-tag" style="background:rgba(185,28,28,0.35);color:#fecaca;">' + escapeHtml(MOD_LABELS[s.mod] || s.mod) + '</span>' : '';
-          const roleBadge = s.role && s.role !== 'none'
-            ? '<span class="admin-tag" style="background:rgba(180,140,20,0.35);color:#fde68a;">' + escapeHtml(ROLE_LABELS[s.role] || s.role) + '</span>' : '';
-          const perks = s.perks || {};
-          const perkBadges =
-            (perks.early ? '<span class="admin-tag" style="background:rgba(59,130,246,0.3);color:#bfdbfe;">⚡ early</span>' : '') +
-            (perks.hacks ? '<span class="admin-tag" style="background:rgba(147,51,234,0.3);color:#e9d5ff;">🎮 hacks</span>' : '');
-          // "actually used it" flags (catches even a console faker) — recent = last 10 min
-          const usedBadges =
-            (s.usedHacks ? '<span class="admin-tag" style="background:rgba(147,51,234,0.5);color:#fff;" title="used game hacks">🎮 used' + (now - s.usedHacks < 600000 ? ' ●' : '') + '</span>' : '') +
-            (s.usedEarly ? '<span class="admin-tag" style="background:rgba(59,130,246,0.5);color:#fff;" title="used early access">⚡ used' + (now - s.usedEarly < 600000 ? ' ●' : '') + '</span>' : '');
+      function renderHistory(d) {
+        const days = d.last14Days || [];
+        const twoWeeks = days.reduce(function(a, x) { return a + x.visits; }, 0);
+        const busiest = days.reduce(function(b, x) { return x.visits > (b ? b.visits : -1) ? x : b; }, null);
+        $('adminHistorySummary').innerHTML = metricCards([
+          ['Last 14 days', twoWeeks, 'daily visitors added up'],
+          ['Daily average', days.length ? Math.round(twoWeeks / days.length) : 0, 'last 14 days'],
+          ['Busiest day', busiest ? busiest.visits : 0, busiest ? dayLabel(busiest.date) : ''],
+          ['First-time visitors', days.reduce(function(a, x) { return a + (x.newVisitors || 0); }, 0), 'last 14 days'],
+        ]);
+        $('adminHistoryBars').innerHTML = barsHtml(days.slice().reverse().map(function(x) { return { label: dayLabel(x.date), value: x.visits }; }));
+        $('adminTopGamesYesterday').innerHTML = gamesList(d.topGamesYesterday);
+      }
 
-          // location: "City, Region CC 🏳"
-          const locParts = [m.city, m.region, m.country].filter(Boolean).map(escapeHtml);
-          const loc = (locParts.length ? locParts.join(', ') : 'Unknown') + ' ' + flagOf(m.country);
+      // ----- the detailed Analytics tab -----
+      const STATE_ROW_LABELS = {
+        playing: '🎮 Playing a game',
+        'game-idle': '🎮 In a game but idle',
+        'game-bg': '🎮 Game open, on another tab',
+        browsing: '📄 On the site (a page)',
+        'page-idle': '📄 On the site but idle',
+        'other-tab': '🔀 Tab open, on another tab',
+      };
+      function renderAnalyticsTab(d) {
+        // usage gauge
+        const u = d.usage || { apiRequestsToday: 0, limit: 100000, resetsAt: 0 };
+        const pct = Math.min(100, Math.round((u.apiRequestsToday / (u.limit || 100000)) * 100));
+        const cls = pct >= 100 ? 'over' : (pct >= 80 ? 'warn' : '');
+        const resetTxt = u.resetsAt ? new Date(u.resetsAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+        $('usageGauge').innerHTML =
+          '<div class="usage-wrap"><div class="usage-head"><b>Cloudflare usage (app requests today)</b><span>' +
+          (u.apiRequestsToday || 0).toLocaleString() + ' / ' + (u.limit || 100000).toLocaleString() + '</span></div>' +
+          '<div class="usage-track"><div class="usage-fill ' + cls + '" style="width:' + pct + '%"></div></div>' +
+          '<div class="admin-muted" style="margin-top:6px;">' +
+          (pct >= 100
+            ? '<b style="color:#fca5a5;">Limit reached — the site may stop working until it resets.</b> '
+            : (pct >= 80 ? '<b style="color:#fde68a;">Getting close to the free limit.</b> ' : '')) +
+          'Resets ' + escapeHtml(resetTxt) + ' (UTC midnight). Counts app/API calls only — game &amp; image loads aren\'t included, so the real Cloudflare number is higher; check the Cloudflare dashboard for the exact total.</div></div>';
 
-          function row(label, valueHtml, copyVal) {
-            if (valueHtml == null || valueHtml === '' ) return '';
-            const copy = copyVal ? ' <button class="admin-copy" data-copy="' + escapeHtml(copyVal) + '" title="Copy">⧉</button>' : '';
-            return '<div class="admin-detail"><span class="admin-detail-k">' + label + '</span><span class="admin-detail-v">' + valueHtml + copy + '</span></div>';
-          }
+        $('anNowMetrics').innerHTML = metricCards([
+          ['Online now', d.onlineNow || 0, 'on the tab right now'],
+          ['Playing a game', d.playingNow || 0, 'on a game'],
+          ['On site, no game', d.onSiteNotGame || 0, 'on a page'],
+          ['Idle / other tab', d.otherTabNow || 0, 'switched away'],
+          ['Offline (known)', d.offlineCount || 0, 'played before, not on now'],
+          ['Tabs loaded', d.activeTabs || 0, 'incl. background'],
+          ['Most at once', d.peakConcurrent || 0, d.peakAt ? new Date(d.peakAt).toLocaleString([], { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'all-time'],
+        ]);
 
-          const connMins = fmtDuration(now - s.firstSeen);
-          const returning = (s.firstEver && (now - s.firstEver) > 6 * 3600000);
-          const details =
-            row('User ID', '<code>' + escapeHtml(String(s.visitorId).slice(0, 12)) + '…</code> <button class="admin-copy" data-action="focus-rename" title="Rename this person">✎</button>', s.visitorId) +
-            row('IP address', m.ip ? '<code>' + escapeHtml(m.ip) + '</code>' : '<span class="admin-muted">hidden (local)</span>', m.ip) +
-            row('Location', loc) +
-            (m.postal ? row('Postal', escapeHtml(m.postal)) : '') +
-            row('ISP / network', m.org ? escapeHtml(m.org) + (m.asn ? ' <span class="admin-muted">(AS' + escapeHtml(m.asn) + ')</span>' : '') : '') +
-            row('Device', escapeHtml(ua.device + ' · ' + ua.os)) +
-            row('Browser', escapeHtml(ua.browser)) +
-            row('Screen', s.screen ? escapeHtml(s.screen) : '') +
-            row('Language', m.lang ? escapeHtml(m.lang.split(',')[0]) : '') +
-            row('Their time zone', escapeHtml(s.tz || m.tz || '')) +
-            row('Came from', m.ref ? escapeHtml(m.ref) : '<span class="admin-muted">direct / typed in</span>') +
-            row('Connection', escapeHtml([m.proto, m.tls, m.colo ? 'via ' + m.colo : ''].filter(Boolean).join(' · '))) +
-            row('Connected', connMins + ' ago' + (returning ? ' · <span class="admin-tag">returning</span>' : ' · <span class="admin-tag">new</span>')) +
-            row('User agent', '<span class="admin-ua">' + escapeHtml(m.ua || 'unknown') + '</span>', m.ua);
+        const sc = d.stateCounts || {};
+        const order = ['playing', 'game-idle', 'browsing', 'page-idle', 'game-bg', 'other-tab'];
+        $('anStateBars').innerHTML = barsHtml(order.map(function(k) { return { label: STATE_ROW_LABELS[k] || k, value: sc[k] || 0 }; })) +
+          '<div class="admin-muted" style="margin-top:4px;">A closed tab or asleep computer sends nothing, so it just drops off the list — it can\'t be counted.</div>';
 
-          if (s.isAdmin) {
-            return '<div class="admin-person"><div class="admin-person-top"><span class="admin-person-name">' +
-              escapeHtml(s.username) + '<span class="admin-tag">you</span></span><span class="admin-muted">' +
-              connMins + '</span></div><div class="admin-person-what">' + what + '</div>' +
-              '<details class="admin-person-details"><summary>Connection info</summary><div class="admin-detail-grid">' + details + '</div></details></div>';
-          }
+        const gn = d.gamesNow || [];
+        $('anGamesNow').innerHTML = gn.length
+          ? gn.map(function(g) { return '<div class="admin-list-row"><span>🎮 ' + escapeHtml(g.game) + '</span><span>' + g.count + ' player' + (g.count === 1 ? '' : 's') + '</span></div>'; }).join('')
+          : '<div class="admin-muted">No games being played right now.</div>';
+
+        $('anVisitorMetrics').innerHTML = metricCards([
+          ['Today', d.visitorsToday || 0, (d.newToday || 0) + ' first-time'],
+          ['This week', d.visitorsWeek || 0, 'last 7 days'],
+          ['This month', d.visitorsMonth || 0, 'last 30 days'],
+          ['All-time', d.uniqueVisitorsAllTime || 0, (d.totalVisitsAllTime || 0) + ' visits'],
+        ]);
+        $('anTopToday').innerHTML = gamesList(d.topGamesToday);
+        $('anTopWeek').innerHTML = gamesList(d.topGamesWeek);
+        $('anTopMonth').innerHTML = gamesList(d.topGamesMonth);
+        if ($('anUpdatedAt')) $('anUpdatedAt').textContent = 'Updated ' + new Date().toLocaleTimeString();
+      }
+
+      // ----- the Live visitors list (search + filters + stable in-place refresh + grid) -----
+      const VISITOR_FILTERS = [
+        ['all', 'All'], ['playing', '🎮 Playing'], ['onsite', '📄 On site'],
+        ['othertab', '🔀 Other tab'], ['idle', '💤 Idle'], ['offline', '⚫ Offline'],
+        ['vip', '⭐ VIP'], ['hacks', '🎮 Hacks'], ['blocked', '🚫 Moderated'],
+      ];
+      let visitorFilter = lsGet('adminVisitorFilter') || 'all';
+      window.setVisitorFilter = function(f) { visitorFilter = f; lsSet('adminVisitorFilter', f); renderVisitors(); };
+      window.setVisitorCols = function(n) { lsSet('adminVisitorCols', String(n)); applyVisitorCols(); };
+      function applyVisitorCols() {
+        const n = lsGet('adminVisitorCols') || '1';
+        const list = $('adminVisitorsList');
+        if (list) list.className = 'admin-list admin-visitors-grid cols-' + (['1', '2', '3', '4'].indexOf(n) >= 0 ? n : '1');
+        const sel = $('visitorCols'); if (sel) sel.value = n;
+      }
+      function renderVisitorFilters() {
+        const el = $('visitorFilters'); if (!el) return;
+        el.innerHTML = VISITOR_FILTERS.map(function(f) {
+          return '<button class="admin-vfilter' + (visitorFilter === f[0] ? ' active' : '') + '" onclick="setVisitorFilter(\'' + f[0] + '\')">' + f[1] + '</button>';
+        }).join('');
+      }
+      function matchesFilter(s) {
+        switch (visitorFilter) {
+          case 'playing': return s.state !== 'offline' && s.kind === 'game' && s.onTab;
+          case 'onsite': return s.state !== 'offline' && s.kind !== 'game' && s.onTab;
+          case 'othertab': return s.state !== 'offline' && !s.onTab;
+          case 'idle': return s.state === 'page-idle' || s.state === 'game-idle';
+          case 'offline': return s.state === 'offline';
+          case 'vip': return s.role === 'vip';
+          case 'hacks': return s.perks && s.perks.hacks;
+          case 'blocked': return s.mod && s.mod !== 'none';
+          default: return true;
+        }
+      }
+      function matchesSearch(s, q) {
+        if (!q) return true;
+        const hay = [s.username, s.nickname, s.visitorId, s.page, (s.meta || {}).ip, s.role, s.state].join(' ').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      }
+
+      let _gameOpts = '';
+      function gameOptions() {
+        if (_gameOpts) return _gameOpts;
+        try { if (typeof games !== 'undefined') _gameOpts = games.map(function(g) { return '<option value="' + escapeHtml(g.folder) + '">' + escapeHtml(g.title) + '</option>'; }).join(''); } catch (e) {}
+        return _gameOpts;
+      }
+      function buildCard(s, now) {
+        const where = s.kind === 'game' ? (s.page || 'a game') : (PAGE_NAMES[s.page] || s.page || 'Home');
+        const stateLabel = STATE_LABELS[s.state] || (s.kind === 'game' ? '🎮 Playing' : '📄 On the site');
+        const what = stateLabel + ' · ' + escapeHtml(where);
+        const vid = escapeHtml(s.visitorId);
+        const sid = escapeHtml(s.sid || '');
+        const m = s.meta || {};
+        const ua = parseUA(m.ua);
+        const modBadge = s.mod && s.mod !== 'none' ? '<span class="admin-tag" style="background:rgba(185,28,28,0.35);color:#fecaca;">' + escapeHtml(MOD_LABELS[s.mod] || s.mod) + '</span>' : '';
+        const roleBadge = s.role && s.role !== 'none' ? '<span class="admin-tag" style="background:rgba(180,140,20,0.35);color:#fde68a;">' + escapeHtml(ROLE_LABELS[s.role] || s.role) + '</span>' : '';
+        const nickBadge = s.nickname ? '<span class="admin-tag" style="background:rgba(20,184,166,0.3);color:#99f6e4;" title="your private nickname">📝 ' + escapeHtml(s.nickname) + '</span>' : '';
+        const perks = s.perks || {};
+        const perkBadges = (perks.early ? '<span class="admin-tag" style="background:rgba(59,130,246,0.3);color:#bfdbfe;">⚡ early</span>' : '') + (perks.hacks ? '<span class="admin-tag" style="background:rgba(147,51,234,0.3);color:#e9d5ff;">🎮 hacks</span>' : '');
+        const usedBadges = (s.usedHacks ? '<span class="admin-tag" style="background:rgba(147,51,234,0.5);color:#fff;" title="used game hacks">🎮 used' + (now - s.usedHacks < 600000 ? ' ●' : '') + '</span>' : '') + (s.usedEarly ? '<span class="admin-tag" style="background:rgba(59,130,246,0.5);color:#fff;" title="used early access">⚡ used' + (now - s.usedEarly < 600000 ? ' ●' : '') + '</span>' : '');
+        const locParts = [m.city, m.region, m.country].filter(Boolean).map(escapeHtml);
+        const loc = (locParts.length ? locParts.join(', ') : 'Unknown') + ' ' + flagOf(m.country);
+        function row(label, valueHtml, copyVal) {
+          if (valueHtml == null || valueHtml === '') return '';
+          const copy = copyVal ? ' <button class="admin-copy" data-copy="' + escapeHtml(copyVal) + '" title="Copy">⧉</button>' : '';
+          return '<div class="admin-detail"><span class="admin-detail-k">' + label + '</span><span class="admin-detail-v">' + valueHtml + copy + '</span></div>';
+        }
+        const connMins = fmtDuration(now - s.firstSeen);
+        const returning = (s.firstEver && (now - s.firstEver) > 6 * 3600000);
+        const nameChanged = s.usernameAt ? ' · <span class="admin-muted" title="changed their username">✎ ' + fmtDuration(now - s.usernameAt) + ' ago</span>' : '';
+        const details =
+          row('Player ID', '<code>' + escapeHtml(String(s.visitorId).slice(0, 14)) + '…</code>', s.visitorId) +
+          row('Username', escapeHtml(s.username) + nameChanged) +
+          row('IP address', m.ip ? '<code>' + escapeHtml(m.ip) + '</code>' : '<span class="admin-muted">hidden (local)</span>', m.ip) +
+          row('Location', loc) +
+          (m.postal ? row('Postal', escapeHtml(m.postal)) : '') +
+          row('ISP / network', m.org ? escapeHtml(m.org) + (m.asn ? ' <span class="admin-muted">(AS' + escapeHtml(m.asn) + ')</span>' : '') : '') +
+          row('Device', escapeHtml(ua.device + ' · ' + ua.os)) +
+          row('Browser', escapeHtml(ua.browser)) +
+          row('Screen', s.screen ? escapeHtml(s.screen) : '') +
+          row('Language', m.lang ? escapeHtml(m.lang.split(',')[0]) : '') +
+          row('Their time zone', escapeHtml(s.tz || m.tz || '')) +
+          row('Came from', m.ref ? escapeHtml(m.ref) : '<span class="admin-muted">direct / typed in</span>') +
+          row('Connection', escapeHtml([m.proto, m.tls, m.colo ? 'via ' + m.colo : ''].filter(Boolean).join(' · '))) +
+          row('Connected', connMins + ' ago' + (returning ? ' · <span class="admin-tag">returning</span>' : ' · <span class="admin-tag">new</span>')) +
+          row('Recent games', (s.activity && s.activity.length) ? s.activity.slice(0, 8).map(function(a) { return escapeHtml(a.g); }).join(', ') : '<span class="admin-muted">none yet</span>') +
+          row('User agent', '<span class="admin-ua">' + escapeHtml(m.ua || 'unknown') + '</span>', m.ua);
+
+        if (s.isAdmin) {
+          return '<div class="admin-person" data-vid="' + vid + '"><div class="admin-person-top"><span class="admin-person-name">' +
+            escapeHtml(s.username) + '<span class="admin-tag">you</span></span><span class="admin-muted">' + connMins + '</span></div>' +
+            '<div class="admin-person-what">' + what + '</div>' +
+            '<details class="admin-person-details"><summary>Connection info</summary><div class="admin-detail-grid">' + details + '</div></details></div>';
+        }
+
+        // offline: played before but not detected right now — no live view, but you can still tag/moderate them for next time
+        if (s.state === 'offline') {
+          const lastSeenTxt = s.lastSeen ? (fmtDuration(now - s.lastSeen) + ' ago') : 'a while ago';
+          const offDetails =
+            row('Player ID', '<code>' + escapeHtml(String(s.visitorId).slice(0, 14)) + '…</code>', s.visitorId) +
+            row('Username', escapeHtml(s.username)) +
+            row('Last seen', escapeHtml(lastSeenTxt));
           return '' +
-            '<div class="admin-person" data-vid="' + vid + '">' +
+            '<div class="admin-person admin-offline" data-vid="' + vid + '" style="opacity:.75;">' +
               '<div class="admin-person-top">' +
-                '<span class="admin-person-name">' + escapeHtml(s.username) + roleBadge + perkBadges + usedBadges + modBadge + '</span>' +
-                '<span class="admin-muted">' + escapeHtml(connMins) + ' on site</span>' +
+                '<span class="admin-person-name">' + escapeHtml(s.username) + nickBadge + roleBadge + perkBadges + usedBadges + modBadge + '</span>' +
+                '<span class="admin-muted">⚫ offline</span>' +
               '</div>' +
-              '<div class="admin-person-what">' + what + ' · ' + escapeHtml(ua.device) + ' · ' + loc + '</div>' +
-              '<div class="admin-snap-wrap"><img class="admin-snap" data-sid="' + sid + '" alt="" /><div class="admin-snap-age admin-muted">starting live view…</div></div>' +
-              '<details class="admin-person-details"><summary>Connection info</summary><div class="admin-detail-grid">' + details + '</div></details>' +
+              '<div class="admin-person-what">⚫ Offline · last seen ' + escapeHtml(lastSeenTxt) + '</div>' +
+              '<details class="admin-person-details"><summary>Info</summary><div class="admin-detail-grid">' + offDetails + '</div></details>' +
               '<div class="admin-person-rename">' +
-                '<input type="text" class="admin-rename-input" value="' + escapeHtml(s.username) + '" maxlength="40" />' +
-                '<button class="ghost" data-mod="rename">Save name</button>' +
+                '<input type="text" class="admin-nick-input" value="' + escapeHtml(s.nickname || '') + '" maxlength="40" placeholder="Private nickname (only you)" />' +
+                '<button class="ghost" data-mod="nickname">Save</button>' +
               '</div>' +
               '<div class="admin-person-actions">' +
-                (s.mod === 'pause'
-                  ? '<button data-mod="mode" data-mode="none">▶ Resume</button>'
-                  : '<button data-mod="mode" data-mode="pause">⏸ Pause</button>') +
-                (s.mod === 'block'
-                  ? '<button data-mod="mode" data-mode="none">✅ Unblock</button>'
-                  : '<button class="danger" data-mod="mode" data-mode="block">🚫 Block</button>') +
-                (s.mod === 'nogames'
-                  ? '<button data-mod="mode" data-mode="none">🎮 Allow games</button>'
-                  : '<button data-mod="mode" data-mode="nogames">🚷 No games</button>') +
-                '<button data-mod="kick">👢 Kick from game</button>' +
+                ((s.mod === 'block' || s.mod === 'pause') ?
+                  '<button data-mod="mode" data-mode="none">▶ Turn their screen back on</button>'
+                  : '<button class="danger" data-mod="mode" data-mode="block">🔒 Shut their screen (takes effect next time on)</button>') +
+                (s.mod === 'nogames' ? '<button data-mod="mode" data-mode="none">🎮 Allow games</button>' : '<button data-mod="mode" data-mode="nogames">🚷 Block games only</button>') +
                 (s.mod && s.mod !== 'none' ? '<button class="ghost" data-mod="clear">Clear all</button>' : '') +
               '</div>' +
               '<div class="admin-person-dm">' +
-                '<input type="text" class="admin-dm-input" placeholder="💬 Announce to ' + escapeHtml(s.username) + '…" maxlength="300" />' +
+                '<input type="text" class="admin-dm-input" placeholder="💬 Message (they\'ll see it when back)…" maxlength="300" />' +
                 '<button data-mod="dm">Send</button>' +
               '</div>' +
               '<div class="admin-person-role">Tier: ' +
@@ -4327,30 +4896,111 @@ window.addEventListener("message", (event) => {
                 '</select>' +
               '</div>' +
               '<div class="admin-person-perks">Give them: ' +
-                '<label><input type="checkbox" data-perk="early"' + (perks.early ? ' checked' : '') + (s.role === 'vip' ? ' disabled title="VIP already has this"' : '') + '> ⚡ Early access</label>' +
-                '<label><input type="checkbox" data-perk="priority"' + (perks.priority ? ' checked' : '') + (s.role === 'vip' ? ' disabled title="VIP already has this"' : '') + '> ⭐ Priority suggestions</label>' +
+                '<label><input type="checkbox" data-perk="early"' + (perks.early ? ' checked' : '') + (s.role === 'vip' ? ' disabled' : '') + '> ⚡ Early access</label>' +
+                '<label><input type="checkbox" data-perk="priority"' + (perks.priority ? ' checked' : '') + (s.role === 'vip' ? ' disabled' : '') + '> ⭐ Priority suggestions</label>' +
                 '<label><input type="checkbox" data-perk="hacks"' + (perks.hacks ? ' checked' : '') + '> 🎮 Game hacks</label>' +
               '</div>' +
             '</div>';
-        }).join('') : '<div class="admin-muted">Nobody else is on right now.</div>';
-
-        const busiest = days.reduce(function(b, x) { return x.visits > (b ? b.visits : -1) ? x : b; }, null);
-        $('adminHistorySummary').innerHTML = metricCards([
-          ['Last 14 days', twoWeeks, 'daily visitors added up'],
-          ['Daily average', days.length ? Math.round(twoWeeks / days.length) : 0, 'last 14 days'],
-          ['Busiest day', busiest ? busiest.visits : 0, busiest ? dayLabel(busiest.date) : ''],
-          ['First-time visitors', days.reduce(function(a, x) { return a + (x.newVisitors || 0); }, 0), 'last 14 days'],
-        ]);
-        $('adminHistoryBars').innerHTML = barsHtml(days.slice().reverse().map(function(x) { return { label: dayLabel(x.date), value: x.visits }; }));
-        $('adminTopGamesYesterday').innerHTML = gamesList(d.topGamesYesterday);
-
-        $('adminUpdatedAt').textContent = 'Updated ' + new Date().toLocaleTimeString() + (d.timeZone ? ' · days in ' + d.timeZone : '');
+        }
+        return '' +
+          '<div class="admin-person" data-vid="' + vid + '">' +
+            '<div class="admin-person-top">' +
+              '<span class="admin-person-name">' + escapeHtml(s.username) + nickBadge + roleBadge + perkBadges + usedBadges + modBadge + '</span>' +
+              '<span class="admin-muted">' + escapeHtml(connMins) + ' on site</span>' +
+            '</div>' +
+            '<div class="admin-person-what">' + what + ' · ' + escapeHtml(ua.device) + ' · ' + loc + '</div>' +
+            '<div class="admin-snap-wrap"><img class="admin-snap" data-sid="' + sid + '" alt="" /><div class="admin-snap-age admin-muted">starting live view…</div></div>' +
+            '<details class="admin-person-details"><summary>Connection info</summary><div class="admin-detail-grid">' + details + '</div></details>' +
+            '<div class="admin-person-rename">' +
+              '<input type="text" class="admin-nick-input" value="' + escapeHtml(s.nickname || '') + '" maxlength="40" placeholder="Private nickname (only you)" />' +
+              '<button class="ghost" data-mod="nickname">Save</button>' +
+            '</div>' +
+            '<div class="admin-shut-box">' +
+              ((s.mod === 'block' || s.mod === 'pause') ?
+                '<div class="admin-shut-live">🔒 Their screen is shut down' + (s.modMsg ? ' — “' + escapeHtml(s.modMsg) + '”' : '') + '</div>' +
+                '<button data-mod="mode" data-mode="none">▶ Turn their screen back on</button>'
+              :
+                '<input type="text" class="admin-shut-input" maxlength="500" placeholder="Message they\'ll see (optional)…" />' +
+                '<button class="danger" data-mod="shut">🔒 Shut their screen down</button>'
+              ) +
+              '<a class="admin-shut-more" data-mod="shutfull" title="timer, access code, variables">⚙ full options →</a>' +
+            '</div>' +
+            '<div class="admin-person-actions">' +
+              (s.mod === 'nogames' ? '<button data-mod="mode" data-mode="none">🎮 Allow games</button>' : '<button data-mod="mode" data-mode="nogames">🚷 Block games only</button>') +
+              '<button data-mod="kick">👢 Send home</button>' +
+              (s.mod && s.mod !== 'none' ? '<button class="ghost" data-mod="clear">Clear all</button>' : '') +
+            '</div>' +
+            '<div class="admin-person-control">' +
+              '<select class="admin-force-select"><option value="">🎯 Force into game…</option>' + gameOptions() + '</select>' +
+              '<button data-mod="forcegame">Go</button>' +
+              '<button data-mod="remotehack" data-speed="0">❄ Freeze game</button>' +
+              '<button data-mod="remotehack" data-speed="1">▶ Normal</button>' +
+              '<button class="danger" data-mod="shutperson">🔒 Shut their screen</button>' +
+            '</div>' +
+            '<div class="admin-person-dm">' +
+              '<input type="text" class="admin-dm-input" placeholder="💬 Announce to ' + escapeHtml(s.username) + '…" maxlength="300" />' +
+              '<button data-mod="dm">Send</button>' +
+            '</div>' +
+            '<div class="admin-person-role">Tier: ' +
+              '<select data-mod="role">' +
+                '<option value="none"' + (!s.role || s.role === 'none' ? ' selected' : '') + '>Normal</option>' +
+                '<option value="vip"' + (s.role === 'vip' ? ' selected' : '') + '>⭐ VIP (early access + priority)</option>' +
+                '<option value="viewer"' + (s.role === 'viewer' ? ' selected' : '') + '>👁 Viewer (read-only live view)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="admin-person-perks">Give them: ' +
+              '<label><input type="checkbox" data-perk="early"' + (perks.early ? ' checked' : '') + (s.role === 'vip' ? ' disabled title="VIP already has this"' : '') + '> ⚡ Early access</label>' +
+              '<label><input type="checkbox" data-perk="priority"' + (perks.priority ? ' checked' : '') + (s.role === 'vip' ? ' disabled title="VIP already has this"' : '') + '> ⭐ Priority suggestions</label>' +
+              '<label><input type="checkbox" data-perk="hacks"' + (perks.hacks ? ' checked' : '') + '> 🎮 Game hacks</label>' +
+            '</div>' +
+          '</div>';
       }
+
+      window.renderVisitors = function() {
+        const list = $('adminVisitorsList'); if (!list) return;
+        renderVisitorFilters();
+        applyVisitorCols();
+        const d = lastAnalytics || {};
+        const now = d.serverNow || Date.now();
+        const q = (($('visitorSearch') || {}).value || '').trim().toLowerCase();
+        // stable order: live first (by join order), offline last (most-recent first), so cards never shuffle
+        const sessions = (d.activeSessions || []).slice().sort(function(a, b) {
+          const ao = a.state === 'offline' ? 1 : 0, bo = b.state === 'offline' ? 1 : 0;
+          if (ao !== bo) return ao - bo;
+          if (ao) return (b.lastSeen || 0) - (a.lastSeen || 0); // offline: recent first
+          return (a.firstSeen || 0) - (b.firstSeen || 0);        // live: stable join order
+        });
+        const shown = sessions.filter(function(s) { return matchesFilter(s) && matchesSearch(s, q); });
+        $('visitorCountLabel').textContent = shown.length + ' of ' + sessions.length + ' shown';
+
+        // preserve what the admin is interacting with, so a refresh doesn't move things away
+        const openVids = []; list.querySelectorAll('.admin-person-details[open]').forEach(function(x) { const c = x.closest('.admin-person'); if (c) openVids.push(c.getAttribute('data-vid')); });
+        const ae = document.activeElement;
+        let focus = null;
+        if (ae && list.contains(ae)) {
+          const card = ae.closest('.admin-person');
+          focus = { vid: card && card.getAttribute('data-vid'), cls: ae.className, val: ae.value, start: ae.selectionStart, end: ae.selectionEnd };
+        }
+        const scrollTop = list.scrollTop;
+
+        list.innerHTML = shown.length ? shown.map(function(s) { return buildCard(s, now); }).join('')
+          : '<div class="admin-muted">' + (sessions.length ? 'No one matches that filter/search.' : 'Nobody else is on right now.') + '</div>';
+
+        // restore
+        openVids.forEach(function(v) { const c = list.querySelector('.admin-person[data-vid="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]'); if (c) { const dt = c.querySelector('.admin-person-details'); if (dt) dt.open = true; } });
+        if (focus && focus.vid) {
+          const c = list.querySelector('.admin-person[data-vid="' + (window.CSS && CSS.escape ? CSS.escape(focus.vid) : focus.vid) + '"]');
+          const inp = c && focus.cls && c.querySelector('.' + focus.cls.split(' ')[0]);
+          if (inp) { if (inp.classList.contains('admin-dm-input') || inp.classList.contains('admin-nick-input') || inp.classList.contains('admin-shut-input')) inp.value = focus.val; inp.focus(); try { inp.setSelectionRange(focus.start, focus.end); } catch (e) {} }
+        }
+        list.scrollTop = scrollTop;
+        fetchSnapshots();
+      };
 
       window.loadAnalytics = async function() {
         if (!isLoggedIn()) return;
         try {
-          const res = await fetch('https://freeeducation2026.buffoloremote.workers.dev/api/admin/analytics', { headers: adminHeaders(), cache: 'no-store' });
+          const res = await fetch('/api/admin/analytics', { headers: adminHeaders(), cache: 'no-store' });
           if (res.status === 401) {
             clearAdminSecret();
             refreshPanelContent();
@@ -4371,9 +5021,9 @@ window.addEventListener("message", (event) => {
         if (!panelVisible() || document.hidden) return;
         // don't yank a rename box or an open dropdown out from under you mid-interaction
         const ae = document.activeElement;
-        if (ae && (ae.classList && (ae.classList.contains('admin-rename-input') || ae.classList.contains('admin-dm-input')) || ae.tagName === 'SELECT')) return;
+        if (ae && (ae.classList && (ae.classList.contains('admin-nick-input') || ae.classList.contains('admin-dm-input') || ae.classList.contains('admin-shut-input') || ae.id === 'visitorSearch') || ae.tagName === 'SELECT')) return;
         loadAnalytics();
-      }, 10000);
+      }, 20000);
 
       // Live-view pictures: pull the latest snapshots and drop them into each card, a few times a second's worth
       function onVisitorsTab() {
@@ -4384,7 +5034,7 @@ window.addEventListener("message", (event) => {
         if (!isLoggedIn() || !panelVisible() || document.hidden || !onVisitorsTab()) return;
         if (!document.querySelector('img.admin-snap')) return;
         try {
-          const r = await fetch('https://freeeducation2026.buffoloremote.workers.dev/api/admin/snapshots', { headers: adminHeaders(), cache: 'no-store' });
+          const r = await fetch('/api/admin/snapshots', { headers: adminHeaders(), cache: 'no-store' });
           if (!r.ok) return;
           const d = await r.json();
           const snaps = d.snaps || {}, now = d.serverNow || Date.now();
@@ -4402,12 +5052,39 @@ window.addEventListener("message", (event) => {
           });
         } catch (e) {}
       };
-      setInterval(function() { fetchSnapshots(); }, 3000);
+      setInterval(function() { fetchSnapshots(); }, 4000);
 
       window.resetAdminStats = async function() {
         if (!confirm('Reset ALL visitor stats (today, history, all-time, peak)? This cannot be undone.')) return;
-        const r = await adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/reset-stats');
+        const r = await adminPost('/api/admin/reset-stats');
         if (r.ok) loadAnalytics();
+      };
+
+      // ❤️ donations goal (admin-updated monthly)
+      async function loadDonateAdmin() {
+        try {
+          const res = await fetch('/api/donate', { cache: 'no-store' });
+          if (!res.ok) return;
+          const d = await res.json();
+          const ri = $('donateRaisedInput'), gi = $('donateGoalInput');
+          if (ri) ri.value = (Number(d.raised) || 0);
+          if (gi) gi.value = (Number(d.goal) || 7);
+          const msg = $('donateAdminMsg'); if (msg) msg.textContent = 'Showing ' + (d.month || 'this month') + ': $' + (Number(d.raised)||0) + ' of $' + (Number(d.goal)||7) + ' (' + (d.pct||0) + '%).';
+        } catch (e) {}
+      }
+      window.saveDonate = async function() {
+        const ri = $('donateRaisedInput'), gi = $('donateGoalInput'), msg = $('donateAdminMsg');
+        const raised = parseFloat(ri && ri.value), goal = parseFloat(gi && gi.value);
+        const body = {};
+        if (isFinite(raised) && raised >= 0) body.raised = raised;
+        if (isFinite(goal) && goal > 0) body.goal = goal;
+        if (msg) msg.textContent = 'Saving…';
+        const r = await adminPost('/api/admin/donate', body);
+        if (r.ok && r.data && r.data.donate) {
+          const d = r.data.donate;
+          if (msg) msg.textContent = 'Saved — $' + d.raised + ' of $' + d.goal + ' (' + d.pct + '%). The Donate tab bar updates live.';
+          if (window.refreshDonateGoal) window.refreshDonateGoal();
+        } else if (msg) { msg.textContent = 'Failed to save (' + (r.status || '?') + ').'; }
       };
 
       // 📢 broadcast to everyone (persistent banner, timed or until turned off)
@@ -4422,14 +5099,18 @@ window.addEventListener("message", (event) => {
           if (!(n > 0)) { st.textContent = 'Enter how long (a number above 0).'; return; }
           mins = $('announceUnit').value === 'hours' ? n * 60 : n;
         }
+        const target = getTarget('ann');
+        if ((target.type === 'game' || target.type === 'person') && !target.value) { st.textContent = 'Pick a ' + (target.type === 'game' ? 'game' : 'person') + ' first.'; return; }
         st.textContent = 'Sending…';
-        const r = await adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/broadcast', { text: text, durationMinutes: mins });
-        st.textContent = r.ok ? 'Live now — everyone sees it within a few seconds.' : 'Failed (' + r.status + ').';
-        pollNow();
+        let r;
+        if (target.type === 'all') r = await adminPost('/api/admin/broadcast', { text: text, durationMinutes: mins });
+        else r = await adminPost('/api/admin/rule', { kind: 'ann', text: text, target: target, durationMinutes: mins });
+        st.textContent = r.ok ? 'Live now — the selected people see it within ~20s.' : 'Failed (' + r.status + ').';
+        loadRules(); pollNow();
       };
       window.clearBroadcast = async function() {
         const st = $('broadcastStatus');
-        const r = await adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/broadcast', { text: '' });
+        const r = await adminPost('/api/admin/broadcast', { text: '' });
         if (r.ok) { st.textContent = 'Turned off.'; pollNow(); }
       };
       function renderBroadcastAdmin() {
@@ -4448,17 +5129,8 @@ window.addEventListener("message", (event) => {
       }
 
       // Per-person controls in the Live tab (pause / block / no games / kick / message / rename)
-      async function adminModerate(body) { return adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/moderate', body); }
+      async function adminModerate(body) { return adminPost('/api/admin/moderate', body); }
       $('adminVisitorsList').addEventListener('click', async function(e) {
-        // the little ✎ next to a User ID jumps focus to that person's rename box
-        const renameJump = e.target.closest('button[data-action="focus-rename"]');
-        if (renameJump) {
-          e.preventDefault();
-          const card = e.target.closest('.admin-person');
-          const inp = card && card.querySelector('.admin-rename-input');
-          if (inp) { inp.focus(); inp.select(); }
-          return;
-        }
         const copyBtn = e.target.closest('button.admin-copy');
         if (copyBtn) { e.preventDefault(); copyToClip(copyBtn.getAttribute('data-copy') || ''); return; }
         const btn = e.target.closest('button[data-mod]'); if (!btn) return;
@@ -4466,10 +5138,10 @@ window.addEventListener("message", (event) => {
         const vid = row.getAttribute('data-vid'); if (!vid) return;
         const kind = btn.getAttribute('data-mod');
         let body = null, text = null;
-        if (kind === 'rename') {
-          const name = (row.querySelector('.admin-rename-input').value || '').trim();
-          if (!name) return;
-          body = { visitorId: vid, action: 'rename', name: name };
+        if (kind === 'nickname') {
+          const nick = (row.querySelector('.admin-nick-input').value || '').trim(); // empty clears it
+          body = { visitorId: vid, action: 'nickname', nickname: nick };
+          showToast(nick ? 'Nickname saved (only you see it)' : 'Nickname cleared');
         } else if (kind === 'mode') {
           body = { visitorId: vid, action: 'mode', mode: btn.getAttribute('data-mode') };
         } else if (kind === 'kick') {
@@ -4487,6 +5159,30 @@ window.addEventListener("message", (event) => {
           text = window.prompt('Message to show this person:');
           if (!text || !text.trim()) return;
           body = { visitorId: vid, action: 'alert', text: text.trim() };
+        } else if (kind === 'forcegame') {
+          const sel = row.querySelector('.admin-force-select');
+          const folder = sel ? sel.value : '';
+          if (!folder) { if (sel) sel.focus(); return; }
+          body = { visitorId: vid, action: 'forcegame', folder: folder };
+          showToast('Opening ' + folder + ' on their screen…');
+        } else if (kind === 'remotehack') {
+          const sp = parseFloat(btn.getAttribute('data-speed'));
+          body = { visitorId: vid, action: 'remotehack', speed: sp };
+          showToast(sp === 0 ? 'Freezing their game…' : 'Back to normal speed.');
+        } else if (kind === 'shut') {
+          const inp = row.querySelector('.admin-shut-input');
+          const msg = inp ? (inp.value || '').trim() : '';
+          body = { visitorId: vid, action: 'mode', mode: 'block', message: msg };
+          showToast('Shut down their screen' + (msg ? ' with your message' : ''));
+        } else if (kind === 'shutfull') {
+          setShutWho('person', vid);
+          showAdminTab('shutdown');
+          return;
+        } else if (kind === 'shutperson') {
+          // jump to the Shutdown tab with this person pre-targeted (full customization there)
+          setShutWho('person', vid);
+          showAdminTab('shutdown');
+          return;
         }
         if (!body) return;
         btn.disabled = true;
@@ -4567,24 +5263,76 @@ window.addEventListener("message", (event) => {
         updatePreview();
       }
 
+      // ---------- "who" targeting (shared by Shutdown + Announce) ----------
+      function whoExtraHtml(type) {
+        if (type === 'game') return 'Game: <select class="who-game" style="flex:1;"><option value="">pick a game…</option>' + gameOptions() + '</select>';
+        if (type === 'person') return 'Player ID: <input type="text" class="who-person" placeholder="paste their ID" style="flex:1;" />';
+        return '';
+      }
+      function onWhoChange(prefix) {
+        const typeSel = $(prefix + 'WhoType'), extra = $(prefix + 'WhoExtra'); if (!typeSel || !extra) return;
+        const t = typeSel.value, needs = (t === 'game' || t === 'person');
+        extra.innerHTML = needs ? whoExtraHtml(t) : '';
+        extra.style.display = needs ? 'flex' : 'none';
+      }
+      window.onShutWhoChange = function() { onWhoChange('shut'); };
+      window.onAnnWhoChange = function() { onWhoChange('ann'); };
+      window.setShutWho = function(type, value) {
+        const sel = $('shutWhoType'); if (!sel) return;
+        sel.value = type; onWhoChange('shut');
+        if (type === 'person') { const inp = $('shutWhoExtra').querySelector('.who-person'); if (inp) inp.value = value; }
+        if (type === 'game') { const g = $('shutWhoExtra').querySelector('.who-game'); if (g) g.value = value; }
+      };
+      function getTarget(prefix) {
+        const t = ($(prefix + 'WhoType') || {}).value || 'all';
+        if (t.indexOf('state:') === 0) return { type: 'state', value: t.slice(6) };
+        if (t === 'game') { const g = $(prefix + 'WhoExtra').querySelector('.who-game'); return { type: 'game', value: g ? g.value : '' }; }
+        if (t === 'person') { const inp = $(prefix + 'WhoExtra').querySelector('.who-person'); return { type: 'person', value: inp ? inp.value.trim() : '' }; }
+        return { type: t, value: '' };
+      }
+      async function loadRules() {
+        try {
+          const res = await fetch('/api/admin/rules', { headers: adminHeaders(), cache: 'no-store' });
+          if (!res.ok) return;
+          const d = await res.json();
+          renderRuleList('shutRulesList', d.shut, 'shut', d.serverNow);
+          renderRuleList('annRulesList', d.ann, 'ann', d.serverNow);
+        } catch (e) {}
+      }
+      function renderRuleList(elId, rules, kind, now) {
+        const el = $(elId); if (!el) return;
+        if (!rules || !rules.length) { el.innerHTML = ''; return; }
+        el.innerHTML = '<div class="admin-muted" style="margin:4px 0;">Active ' + (kind === 'shut' ? 'shutdowns' : 'announcements') + ':</div>' +
+          rules.map(function(r) {
+            const left = r.endTime ? (' · ' + formatTimeLeft(r.endTime - (now || Date.now())) + ' left') : '';
+            return '<div class="admin-list-row"><span>' + escapeHtml(r.label) + left + ' — “' + escapeHtml((r.text || '').slice(0, 40)) + '”</span>' +
+              '<button class="ghost" onclick="clearRuleById(\'' + kind + '\',\'' + r.id + '\')">Turn off</button></div>';
+          }).join('');
+      }
+      window.clearRuleById = async function(kind, id) {
+        await adminPost('/api/admin/rule-clear', { kind: kind, id: id });
+        loadRules(); pollNow();
+      };
+
       window.activateShutdown = async function() {
         const statusEl = $('shutdownStatusMsg');
         const mins = formDurationMinutes();
         if (mins === 0) { statusEl.textContent = 'Enter how long (a number above 0).'; return; }
+        const target = getTarget('shut');
+        if ((target.type === 'game' || target.type === 'person') && !target.value) { statusEl.textContent = 'Pick a ' + (target.type === 'game' ? 'game' : 'person') + ' first.'; return; }
+        const msg = $('shutdownMessage').value.trim() || 'The site is temporarily down.';
+        const reason = $('shutdownReason').value.trim(), code = $('shutdownCode').value.trim();
         statusEl.textContent = 'Saving...';
         try {
-          const r = await adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/toggle', {
-            active: true,
-            message: $('shutdownMessage').value.trim() || 'The site is temporarily down.',
-            reason: $('shutdownReason').value.trim(),
-            code: $('shutdownCode').value.trim(),
-            durationMinutes: mins,
-          });
-          if (r.ok && r.data) {
-            setAdminShutdown(r.data);
-            statusEl.textContent = 'Done — the site is off for visitors (updates for them within ~15s).';
-            pollNow();
-          } else statusEl.textContent = 'Failed (' + r.status + ').';
+          let r;
+          if (target.type === 'all') {
+            r = await adminPost('/api/admin/toggle', { active: true, message: msg, reason: reason, code: code, durationMinutes: mins });
+            if (r.ok && r.data) setAdminShutdown(r.data);
+          } else {
+            r = await adminPost('/api/admin/rule', { kind: 'shut', target: target, message: msg, reason: reason, code: code, durationMinutes: mins });
+          }
+          if (r.ok) { statusEl.textContent = 'Done — shutting down ' + (target.type === 'all' ? 'everyone' : 'the selected people') + ' (within ~20s).'; loadRules(); pollNow(); }
+          else statusEl.textContent = 'Failed (' + r.status + ').';
         } catch (e) { statusEl.textContent = 'Network error.'; }
       };
 
@@ -4592,7 +5340,7 @@ window.addEventListener("message", (event) => {
         const statusEl = $('shutdownStatusMsg');
         if (statusEl) statusEl.textContent = 'Saving...';
         try {
-          const r = await adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/toggle', { active: false });
+          const r = await adminPost('/api/admin/toggle', { active: false });
           if (r.ok && r.data) {
             setAdminShutdown(r.data);
             if (statusEl) statusEl.textContent = 'Site is back on.';
@@ -4602,7 +5350,7 @@ window.addEventListener("message", (event) => {
       };
 
       window.extendShutdown = async function(minutes) {
-        const r = await adminPost('https://freeeducation2026.buffoloremote.workers.dev/api/admin/extend', { minutes: minutes });
+        const r = await adminPost('/api/admin/extend', { minutes: minutes });
         if (r.ok && r.data) { setAdminShutdown(r.data); pollNow(); }
       };
 
@@ -4652,9 +5400,11 @@ window.addEventListener("message", (event) => {
 
       // ---------- per-game cheat / modded versions ----------
       // ANY game can have a swappable cheat version: drop a hacked.html into its folder.
+      // List the folders you've added a client to here so they show up in the Cheats tab:
+      const CHEAT_CLIENT_GAMES = ['Minecraft 1.8.8'];
       const hackedCache = {}; // folder -> true/false (does games/<folder>/hacked.html exist?)
-      function cheatUrl(folder) { return r2Url('games/' + folder + '/hacked.html'); }
-      function normalUrl(folder) { return r2Url('games/' + folder + '/index.html'); }
+      function cheatUrl(folder) { return 'games/' + folder + '/hacked.html'; }
+      function normalUrl(folder) { return 'games/' + folder + '/index.html'; }
       function cheatEnabledFor(folder) { return lsGet('cheatGame:' + folder) === '1'; }
       function setCheatEnabledFor(folder, on) { lsSet('cheatGame:' + folder, on ? '1' : '0'); }
       function checkHackedFor(folder) {
@@ -4664,31 +5414,48 @@ window.addEventListener("message", (event) => {
           .then(function(r) { hackedCache[folder] = r.ok; return r.ok; })
           .catch(function() { hackedCache[folder] = false; return false; });
       }
-      // Admin "Cheats" tab status, for whatever game you currently have open
+      // Admin "Cheats" tab: list of cheat-client games with on/off toggles
       function syncCheatsUI() {
-        const st = $('cheatStatus'); if (!st) return;
-        if (!inGame()) { st.innerHTML = '<i>Open a game to see its cheat-version status here.</i>'; return; }
-        const folder = currentGame.folder;
-        st.innerHTML = 'Checking <code>' + escapeHtml(folder) + '</code>…';
-        checkHackedFor(folder).then(function(avail) {
-          if (!inGame() || currentGame.folder !== folder) return;
-          st.innerHTML = avail
-            ? '✅ <code>' + escapeHtml(folder) + '</code> has a cheat version — use the ⚡ toggle in the 🎮 menu to switch to it (just for you).'
-            : '❌ <code>' + escapeHtml(folder) + '</code> has no cheat version yet. Add <code>games/' + escapeHtml(folder) + '/hacked.html</code>.';
-        });
+        renderCheatClientList();
+        // reflect any active global hacks in the tab controls
+        if ($('cgSpeed')) $('cgSpeed').value = hackSpeed;
+        if ($('cgSpeedVal')) $('cgSpeedVal').textContent = hackSpeed + 'x';
+        if ($('cgZoom')) $('cgZoom').value = hackZoom;
+        if ($('cgZoomVal')) $('cgZoomVal').textContent = hackZoom + 'x';
+        if ($('cgAuto')) $('cgAuto').checked = hackAutoClick;
+        if ($('cgMute')) $('cgMute').checked = hackMute;
+        if ($('cgPauseBtn')) $('cgPauseBtn').textContent = hackPaused ? '▶ Unfreeze' : '⏸ Freeze';
+        const st = $('cheatStatus');
+        if (st) st.innerHTML = inGame()
+          ? 'You\'re in <code>' + escapeHtml(currentGame.folder) + '</code>. Turning its cheat on takes effect next time it\'s opened (it won\'t reload mid-game).'
+          : '<i>Open a game to play with its cheat client.</i>';
       }
-      // reload the game frame into the cheat build or the normal build
-      function loadGameVariant(folder, cheat) {
-        const gf = $('gameFrame'); if (!gf) return;
-        gf.src = cheat ? cheatUrl(folder) : normalUrl(folder);
+      function renderCheatClientList() {
+        const el = $('cheatClientList'); if (!el) return;
+        if (!CHEAT_CLIENT_GAMES.length) { el.innerHTML = '<div class="admin-muted">No cheat clients added yet.</div>'; return; }
+        el.innerHTML = CHEAT_CLIENT_GAMES.map(function(folder) {
+          const on = cheatEnabledFor(folder);
+          return '<div class="admin-list-row"><span>⚡ ' + escapeHtml(folder) + '</span>' +
+            '<label class="tog"><input type="checkbox" class="cheat-game-toggle" data-folder="' + escapeHtml(folder) + '"' + (on ? ' checked' : '') + '><span class="tog-sl"></span></label></div>';
+        }).join('');
       }
+      // toggling a cheat only sets the preference — it does NOT reload a running game.
+      // the cheat loads the next time that game is opened.
       window.toggleCheatFromHacks = function(on) {
         if (!inGame()) return;
-        const folder = currentGame.folder;
-        setCheatEnabledFor(folder, on);
+        setCheatEnabledFor(currentGame.folder, on);
         logEvent('hacks');
-        checkHackedFor(folder).then(function(avail) { if (!on || avail) loadGameVariant(folder, on && avail); });
+        showToast(on ? 'Cheat on — loads next time you open this game.' : 'Cheat off — loads normal next time.');
       };
+      // Cheats-tab per-game toggles (no reload; applies next time the game opens)
+      (function() {
+        const el = $('cheatClientList');
+        if (el) el.addEventListener('change', function(e) {
+          const t = e.target.closest('.cheat-game-toggle'); if (!t) return;
+          setCheatEnabledFor(t.getAttribute('data-folder'), t.checked);
+          showToast(t.checked ? 'On — loads when that game is next opened.' : 'Off.');
+        });
+      })();
       // show the ⚡ Cheat version toggle in the 🎮 menu when the current game has a cheat build
       function updateCheatRow() {
         const rowEl = $('hackCheatRow'); if (!rowEl) return;
@@ -4710,12 +5477,13 @@ window.addEventListener("message", (event) => {
             showToast('Games are turned off for you right now.');
             return;
           }
+          // a fresh game should start clean — drop any leftover speed/freeze from the last game
+          resetHacksSilently();
           const r = origOpenGame.apply(this, arguments);
           try {
-            if (game && game.folder && perkHacks && cheatEnabledFor(game.folder)) {
-              checkHackedFor(game.folder).then(function(avail) {
-                if (avail && inGame() && currentGame.folder === game.folder) loadGameVariant(game.folder, true);
-              });
+            // load the cheat client directly when it's turned on for this game (no flaky pre-check)
+            if (game && game.folder && (iAmAdmin || perkHacks) && cheatEnabledFor(game.folder)) {
+              const gf = $('gameFrame'); if (gf) gf.src = cheatUrl(game.folder);
             }
           } catch (e) {}
           setTimeout(updateCheatRow, 250);
@@ -4730,6 +5498,8 @@ window.addEventListener("message", (event) => {
       let personalMode = 'none';
       let lastCloseId = parseInt(lsGet('modLastCloseId') || '0', 10) || 0;
       let lastAlertId = parseInt(lsGet('modLastAlertId') || '0', 10) || 0;
+      let lastForceId = parseInt(lsGet('modLastForceId') || '0', 10) || 0;
+      let lastHackId = parseInt(lsGet('modLastHackId') || '0', 10) || 0;
       window.__feNoGames = false;
 
       // What one specific visitor sees when the admin has singled them out.
@@ -4770,6 +5540,19 @@ window.addEventListener("message", (event) => {
           lastAlertId = mod.alert.id; lsSet('modLastAlertId', String(lastAlertId));
           showToast('💬 ' + mod.alert.text, 9000);
         }
+        // admin forces them into a specific game
+        if (mod && mod.forceGame && mod.forceGame.id > lastForceId) {
+          lastForceId = mod.forceGame.id; lsSet('modLastForceId', String(lastForceId));
+          try {
+            const g = (typeof games !== 'undefined') ? games.find(function(x) { return x.folder === mod.forceGame.folder; }) : null;
+            if (g && typeof openGame === 'function') { openGame(g); showToast('The admin opened a game for you.'); }
+          } catch (e) {}
+        }
+        // admin remotely sets their game's speed (0 = freeze)
+        if (mod && mod.hack && mod.hack.id > lastHackId) {
+          lastHackId = mod.hack.id; lsSet('modLastHackId', String(lastHackId));
+          try { const f = $('gameFrame'); if (f && f.contentWindow) f.contentWindow.postMessage({ __feHack: { speed: mod.hack.speed } }, '*'); } catch (e) {}
+        }
 
         document.body.style.overflow = (blockedShown || personalOverlayShown) ? 'hidden' : '';
       }
@@ -4795,7 +5578,7 @@ window.addEventListener("message", (event) => {
 
       function scheduleNextPoll() {
         clearTimeout(pollTimer);
-        pollTimer = setTimeout(pollNow, document.hidden ? 60000 : 9000);
+        pollTimer = setTimeout(pollNow, document.hidden ? 90000 : 20000);
       }
 
       async function pollNow() {
@@ -4806,11 +5589,12 @@ window.addEventListener("message", (event) => {
           const secret = getAdminSecret(); if (secret) headers['X-Admin-Secret'] = secret;
           const code = lsGet('shutdownBypassCode'); if (code) headers['X-Bypass-Code'] = code;
           const act = currentActivity();
-          const res = await fetch('https://freeeducation2026.buffoloremote.workers.dev/api/poll', {
+          const res = await fetch('/api/poll', {
             method: 'POST', headers: headers, cache: 'no-store',
             body: JSON.stringify({ sessionId: getSessionId(), visitorId: getVisitorId(), page: act.page, kind: act.kind, tz: userTz(),
               screen: (window.screen ? (window.screen.width + 'x' + window.screen.height) : ''),
-              visible: !document.hidden, idleMs: Date.now() - lastInteract }),
+              visible: !document.hidden, focused: (document.hasFocus ? document.hasFocus() : true),
+              idleMs: Date.now() - lastInteract, username: (lsGet('siteUsername') || '') }),
           });
           if (res.ok) {
             siteStatus = await res.json();
@@ -4883,11 +5667,41 @@ window.addEventListener("message", (event) => {
         txt.textContent = s;
       }
 
-      // ---------- recurring tips (back up data / save a second link) ----------
+      // ---------- donations (Ko-fi + monthly $7 goal bar) ----------
+      // ⬇⬇⬇ PUT YOUR KO-FI USERNAME HERE (the part after ko-fi.com/). e.g. "freeeducation" ⬇⬇⬇
+      const KOFI_NAME = "buffoloremote";
+      const KOFI_URL = /^[\w-]+$/.test(KOFI_NAME) && KOFI_NAME !== "YOUR_KOFI_NAME"
+        ? ("https://ko-fi.com/" + KOFI_NAME)
+        : "https://ko-fi.com/";
+      (function initDonateButton() {
+        const b = document.getElementById('donateBtn'); if (b) b.href = KOFI_URL;
+      })();
+      window.refreshDonateGoal = async function () {
+        try {
+          const res = await fetch('/api/donate', { cache: 'no-store' });
+          if (!res.ok) return;
+          const d = await res.json();
+          const raised = Number(d.raised) || 0, goal = Number(d.goal) || 7;
+          const pct = Math.max(0, Math.min(100, d.pct != null ? d.pct : Math.round((raised / goal) * 100)));
+          const fmt = function (n) { return '$' + (Math.round(n * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 }); };
+          const rEl = document.getElementById('donateRaised'); if (rEl) rEl.textContent = fmt(raised);
+          const gEl = document.getElementById('donateGoal'); if (gEl) gEl.textContent = fmt(goal);
+          const fEl = document.getElementById('donateBarFill'); if (fEl) fEl.style.width = pct + '%';
+          const sub = document.getElementById('donateGoalSub');
+          if (sub) {
+            sub.textContent = raised >= goal
+              ? '🎉 This month’s goal is covered — thank you so much! Extra helps the next month.'
+              : (fmt(goal - raised) + ' to go this month (' + pct + '%). Every bit helps keep the proxy online.');
+          }
+        } catch (e) {}
+      };
+
+      // ---------- recurring tips (back up data / save a second link / donate) ----------
       function remindersOn() { return lsGet('feReminders') !== '0'; }
       const FE_REMINDERS = [
         '💾 Tip: back up your stuff — open ⚙️ Settings and tap Export Data so you never lose your progress.',
-        '🔗 Tip: save a second link from the Links tab, so you can still get in if this one ever gets blocked.'
+        '🔗 Tip: save a second link from the Links tab, so you can still get in if this one ever gets blocked.',
+        'The Web Proxy costs ~$7/month to keep up and Im broke lol — if you can, the Donate tab helps keep it online. No pressure, the games stay free!'
       ];
       let reminderIx = parseInt(lsGet('reminderIx') || '0', 10) || 0;
       let reminderTimer = null;
@@ -4948,11 +5762,11 @@ window.addEventListener("message", (event) => {
         try {
           const sw = srcCanvas.width, sh = srcCanvas.height;
           if (!sw || !sh) return null;
-          const scale = Math.min(1, (maxW || 420) / sw);
+          const scale = Math.min(1, (maxW || 640) / sw);
           const c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(sw * scale)); c.height = Math.max(1, Math.round(sh * scale));
           c.getContext('2d').drawImage(srcCanvas, 0, 0, c.width, c.height);
-          return c.toDataURL('image/jpeg', 0.5);
+          return c.toDataURL('image/jpeg', 0.72);
         } catch (e) { return null; }
       }
       // ask the (same-origin) game iframe for its actual canvas frame
@@ -4963,13 +5777,13 @@ window.addEventListener("message", (event) => {
         let done = false;
         function onMsg(e) { if (e.data && e.data.__feFrame === id) { done = true; window.removeEventListener('message', onMsg); cb(e.data.img || null); } }
         window.addEventListener('message', onMsg);
-        try { frame.contentWindow.postMessage({ __feGrab: id, maxW: 400 }, '*'); } catch (e) {}
+        try { frame.contentWindow.postMessage({ __feGrab: id, maxW: 640 }, '*'); } catch (e) {}
         setTimeout(function() { if (!done) { window.removeEventListener('message', onMsg); cb(null); } }, 1400);
       }
       // fallback picture when the game can't be read (cross-origin): the game's own thumbnail
       const _thumbShotCache = {};
       function gameThumbShot(folder, cb) {
-        const src = r2Url('games/' + folder + '/thumb.png');
+        const src = 'games/' + folder + '/thumb.png';
         if (_thumbShotCache[src] !== undefined) return cb(_thumbShotCache[src]);
         const im = new Image();
         im.onload = function() {
@@ -4986,9 +5800,16 @@ window.addEventListener("message", (event) => {
         im.onerror = function() { _thumbShotCache[src] = null; cb(null); };
         im.src = src;
       }
+      let _lastSnapKey = '', _lastSnapAt = 0;
       function sendSnapshot(img) {
         if (!img) return;
-        fetch('https://freeeducation2026.buffoloremote.workers.dev/api/snapshot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+        // skip uploads when the screen hasn't really changed (saves a lot of requests on static screens),
+        // but still send at least once every 30s so the admin knows it's live
+        const key = img.length + ':' + img.slice(-48);
+        const now = Date.now();
+        if (key === _lastSnapKey && now - _lastSnapAt < 30000) return;
+        _lastSnapKey = key; _lastSnapAt = now;
+        fetch('/api/snapshot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
           body: JSON.stringify({ sessionId: getSessionId(), visitorId: getVisitorId(), img: img }) }).catch(function() {});
       }
       function captureAndSend() {
@@ -5013,7 +5834,7 @@ window.addEventListener("message", (event) => {
                     return id === 'adminPanel' || id === 'adminBackdrop' || id === 'adminMiniBtn' ||
                            id === 'adminShutdownBanner' || id === 'personalOverlay' || id === 'feToast' || id === 'shutdownOverlay';
                   }
-                }).then(function(canvas) { const img = downscaleToJpeg(canvas, 420); if (img) sendSnapshot(img); }).catch(function() {});
+                }).then(function(canvas) { const img = downscaleToJpeg(canvas, 640); if (img) sendSnapshot(img); }).catch(function() {});
               } catch (e) {}
             });
           }
@@ -5023,7 +5844,7 @@ window.addEventListener("message", (event) => {
         const iAmAdmin = !!(siteStatus && siteStatus.isAdmin);
         const watch = !!(siteStatus && siteStatus.watching) && !iAmAdmin && !document.hidden;
         if (watch) {
-          if (!snapTimer) { captureAndSend(); snapTimer = setInterval(captureAndSend, 3000); }
+          if (!snapTimer) { captureAndSend(); snapTimer = setInterval(captureAndSend, 4000); }
         } else if (snapTimer) {
           clearInterval(snapTimer); snapTimer = null;
         }
@@ -5093,10 +5914,13 @@ window.addEventListener("message", (event) => {
       function inGame() { try { return typeof currentGame !== 'undefined' && currentGame; } catch (e) { return false; } }
       function updateHacksButton() {
         const btn = $('hacksBtn'); const menu = $('hacksMenu');
-        const show = perkHacks && inGame();
+        const iAmAdmin = !!(siteStatus && siteStatus.isAdmin);
+        // the floating 🎮 menu is only for non-admin people with the hacks perk.
+        // as the admin you use the Cheats tab instead (no floating menu over your games).
+        const show = perkHacks && inGame() && !iAmAdmin;
         if (btn) btn.style.display = show ? 'flex' : 'none';
         if (!show && menu) menu.style.display = 'none';
-        updateCheatRow();
+        if (show) updateCheatRow();
       }
       let hackZoom = 1, hackAutoClick = false, hackCps = 10, hackMute = false;
       // throttled "this person used a perk" ping so the admin can see who's using hacks/early access
@@ -5106,7 +5930,7 @@ window.addEventListener("message", (event) => {
         if (_lastEvent[type] && now - _lastEvent[type] < 60000) return; // at most once/min per type
         _lastEvent[type] = now;
         try {
-          fetch('https://freeeducation2026.buffoloremote.workers.dev/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+          fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
             body: JSON.stringify({ type: type, sessionId: getSessionId(), visitorId: getVisitorId() }) }).catch(function() {});
         } catch (e) {}
       }
@@ -5116,13 +5940,15 @@ window.addEventListener("message", (event) => {
         if (f && f.contentWindow) { try { f.contentWindow.postMessage({ __feHack: obj }, '*'); } catch (e) {} }
         logEvent('hacks');
       }
+      // sync a value to both the in-game menu control and the Cheats-tab control
+      function setBoth(id1, id2, prop, val) { const a = $(id1), b = $(id2); if (a) a[prop] = val; if (b) b[prop] = val; }
       window.toggleHacksMenu = function() { const m = $('hacksMenu'); if (m) m.style.display = (m.style.display === 'block') ? 'none' : 'block'; };
-      window.applyHackSpeed = function(v) { hackSpeed = parseFloat(v) || 1; $('hackSpeedVal').textContent = hackSpeed + 'x'; if (!hackPaused) sendHack({ speed: hackSpeed }); };
-      window.toggleHackPause = function() { hackPaused = !hackPaused; $('hackPauseBtn').textContent = hackPaused ? '▶ Unfreeze' : '⏸ Freeze'; sendHack({ speed: hackPaused ? 0 : hackSpeed }); };
-      window.applyHackZoom = function(v) { hackZoom = parseFloat(v) || 1; $('hackZoomVal').textContent = hackZoom + 'x'; sendHack({ zoom: hackZoom }); };
-      window.toggleAutoClick = function(on) { hackAutoClick = !!on; sendHack({ autoclick: { on: hackAutoClick, cps: hackCps } }); };
-      window.updateAutoClickRate = function(v) { hackCps = Math.max(1, Math.min(50, parseInt(v, 10) || 10)); if (hackAutoClick) sendHack({ autoclick: { on: true, cps: hackCps } }); };
-      window.toggleHackMute = function(on) { hackMute = !!on; sendHack({ mute: hackMute }); };
+      window.applyHackSpeed = function(v) { hackSpeed = parseFloat(v) || 1; setBoth('hackSpeedVal', 'cgSpeedVal', 'textContent', hackSpeed + 'x'); setBoth('hackSpeed', 'cgSpeed', 'value', hackSpeed); if (!hackPaused) sendHack({ speed: hackSpeed }); };
+      window.toggleHackPause = function() { hackPaused = !hackPaused; setBoth('hackPauseBtn', 'cgPauseBtn', 'textContent', hackPaused ? '▶ Unfreeze' : '⏸ Freeze'); sendHack({ speed: hackPaused ? 0 : hackSpeed }); };
+      window.applyHackZoom = function(v) { hackZoom = parseFloat(v) || 1; setBoth('hackZoomVal', 'cgZoomVal', 'textContent', hackZoom + 'x'); setBoth('hackZoom', 'cgZoom', 'value', hackZoom); sendHack({ zoom: hackZoom }); };
+      window.toggleAutoClick = function(on) { hackAutoClick = !!on; setBoth('hackAutoClick', 'cgAuto', 'checked', hackAutoClick); sendHack({ autoclick: { on: hackAutoClick, cps: hackCps } }); };
+      window.updateAutoClickRate = function(v) { hackCps = Math.max(1, Math.min(50, parseInt(v, 10) || 10)); setBoth('hackCps', 'cgCps', 'value', hackCps); if (hackAutoClick) sendHack({ autoclick: { on: true, cps: hackCps } }); };
+      window.toggleHackMute = function(on) { hackMute = !!on; setBoth('hackMute', 'cgMute', 'checked', hackMute); sendHack({ mute: hackMute }); };
       window.hackScreenshot = function() {
         logEvent('hacks');
         grabFromGame(function(img) {
@@ -5139,13 +5965,14 @@ window.addEventListener("message", (event) => {
         $('hackPauseBtn').textContent = '⏸ Freeze';
         sendHack({ speed: 1, zoom: 1, autoclick: { on: false }, mute: false });
       };
-      // re-apply active hacks after a game (re)loads its page
-      (function() {
-        const gf = $('gameFrame');
-        if (gf) gf.addEventListener('load', function() {
-          if (perkHacks && (hackSpeed !== 1 || hackPaused)) setTimeout(function() { sendHack({ speed: hackPaused ? 0 : hackSpeed }); }, 600);
-        });
-      })();
+      // reset all global hacks to defaults (without touching the current game) — used when opening a new game
+      function resetHacksSilently() {
+        hackSpeed = 1; hackPaused = false; hackZoom = 1; hackAutoClick = false; hackMute = false;
+        setBoth('hackSpeed', 'cgSpeed', 'value', 1); setBoth('hackSpeedVal', 'cgSpeedVal', 'textContent', '1x');
+        setBoth('hackZoom', 'cgZoom', 'value', 1); setBoth('hackZoomVal', 'cgZoomVal', 'textContent', '1x');
+        setBoth('hackAutoClick', 'cgAuto', 'checked', false); setBoth('hackMute', 'cgMute', 'checked', false);
+        setBoth('hackPauseBtn', 'cgPauseBtn', 'textContent', '⏸ Freeze');
+      }
 
       window.submitBypassCode = async function() {
         const input = $('shutdownCodeInput'), msg = $('shutdownCodeMsg');
@@ -5153,7 +5980,7 @@ window.addEventListener("message", (event) => {
         if (!code) return;
         msg.textContent = 'Checking...';
         try {
-          const res = await fetch('https://freeeducation2026.buffoloremote.workers.dev/api/verify-code', {
+          const res = await fetch('/api/verify-code', {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
             body: JSON.stringify({ code: code }),
           });
@@ -5169,6 +5996,8 @@ window.addEventListener("message", (event) => {
       $('shutdownCodeInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') submitBypassCode(); });
 
       document.addEventListener('visibilitychange', function() { updateMonitoring(); if (!document.hidden) pollNow(); });
+      window.addEventListener('focus', function() { pollNow(); });
+      window.addEventListener('blur', function() { pollNow(); });
 
       // ---------- auto-show admin on refresh (toggle, default on) ----------
       function autoOpenOn() { return lsGet('adminAutoOpen') !== '0'; }
@@ -5181,6 +6010,7 @@ window.addEventListener("message", (event) => {
       // ---------- start ----------
       renderPanel();
       syncCheatsUI();
+      applyNoticePos();
       scheduleReminder(8 * 60000); // first tip ~8 min after the page opens
 
       // If you're already logged in (remembered) and haven't turned this off,
